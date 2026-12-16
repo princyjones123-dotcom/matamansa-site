@@ -358,8 +358,8 @@ h2{font-size:clamp(34px,5.2vw,54px)}
    <p class="lead rv">A Mata Mansa fica na Rua Edgar Reis, em Itacaré. Rua asfaltada, com vagas ao longo da rua, e restaurantes, bares e padaria por perto. Praia e cachoeira ou rio ficam pertinho também.</p>
    <div class="near rv"><span>Restaurantes</span><span>Bares</span><span>Padaria</span><span>Praia</span><span>Cachoeira ou rio</span></div>
    <div class="know rv">
-    <div><small>Check-in</small><b>a partir das 11h</b></div>
-    <div><small>Check-out</small><b>até as 12h</b></div>
+    <div><small>Check-in</small><b>a partir das 13h</b></div>
+    <div><small>Check-out</small><b>até as 11h</b></div>
     <div><small>Entrada</small><b>cofre de chaves</b></div>
     <div><small>Silêncio</small><b>volume baixo após 22h</b></div>
     <div><small>Pets</small><b>de pequeno porte</b></div>
@@ -453,7 +453,7 @@ details.nights li{display:flex;justify-content:space-between;padding:4px 0;color
     <p class="hint" id="hint">Toque na data de entrada e depois na de saída.</p>
     <a class="btn" id="bookBtn" href="#" target="_blank" rel="noopener"><span style="display:flex;gap:10px;align-items:center"><svg><use href="#i-cal"/></svg>Reservar agora</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
     <a class="btn-wa wa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Tirar dúvidas no WhatsApp</a>
-    <ul class="perks"><li>Dias de semana e feriados: a partir de 1 noite. Fim de semana: de sexta a domingo</li><li>Diária para até 3 pessoas; a partir da 4ª, R$ 200 por noite</li><li>10% de desconto a partir de 7 noites e 20% a partir de 28</li><li>Taxa de limpeza de R$ 150 por estadia</li></ul>
+    <ul class="perks"><li>Dias de semana e feriados: a partir de 1 noite. Fim de semana: de sexta a domingo</li><li>Diária para até 4 pessoas; a partir da 5ª, R$ 200 por noite</li><li>10% de desconto a partir de 7 noites e 20% a partir de 28</li><li>Taxa de limpeza de R$ 150 por estadia</li></ul>
    </div>
   </div>
  </div>
@@ -671,9 +671,9 @@ $("#cards").innerHTML=QU.map(([t,p,f],i)=>`<article class="card rv" style="--rd:
 
 /* ---- Perguntas frequentes ---- */
 const FQ=[
- ["Para quantas pessoas é a casa?","Para até 5 hóspedes. São 1 quarto com cama de casal, 1 colchão extra de casal e o sofá da sala. A diária inclui até 3 pessoas; a partir da 4ª, são R$ 200 por pessoa por noite."],
+ ["Para quantas pessoas é a casa?","Para até 5 hóspedes. São 1 quarto com cama de casal, 1 colchão extra de casal e o sofá da sala. A diária inclui até 4 pessoas; a partir da 5ª, são R$ 200 por pessoa por noite."],
  ["Qual a estadia mínima?","Durante a semana e nos feriados, dá para reservar a partir de 1 noite. No fim de semana, a reserva é de sexta a domingo. No Réveillon e no Carnaval, a casa é reservada em pacote fechado."],
- ["Qual o horário de check-in e check-out?","Check-in a partir das 11h e check-out até as 12h. A entrada é feita por cofre de chaves, e as orientações chegam antes da sua chegada."],
+ ["Qual o horário de check-in e check-out?","Check-in a partir das 13h e check-out até as 11h. A entrada é feita por cofre de chaves, e as orientações chegam antes da sua chegada."],
  ["Aceita pet?","Sim, pets de pequeno porte são bem-vindos."],
  ["Tem Wi-Fi e sinal de celular?","Tem Wi-Fi na casa. O sinal de celular é bom em todas as operadoras, menos na Claro."],
  ["Tem estacionamento?","A casa não tem vaga própria, mas a rua é asfaltada e tem vagas ao longo da rua."],
@@ -703,7 +703,7 @@ const R=(()=>{ const feriados={"2026-12-25":"Natal","2027-01-01":"Ano-novo","202
  put("2026-12-15","2027-03-01",400,true); put("2027-07-01","2027-08-01",450,true);
  for(const f of Object.keys(feriados)) for(const d of [add(f,-1),f]){ const w=wdOf(d); if(w!==5&&w!==6&&!emPk(d)&&!(pd[d]>400)) pd[d]=400; }
  put("2026-12-24","2026-12-26",500,false); put("2027-03-25","2027-03-28",500,false);
- return {semana:350,avulso:450,pacote:900,pacoteSab:900,regraFds:true,fdsSoSexDom:true,minNoites:1,feriadoPct:0,vespera:true,feriados,precosData:pd,pacotesData,descontosNoites:[{min:7,pct:10},{min:28,pct:20}],limpeza:150,hospInclusos:3,hospExtra:200,hospedes:5,checkin:"11h",checkout:"12h",sinal:150,cartao:false,cartaoTaxaPct:4.98,cartaoParcelas:10}; })();
+ return {semana:350,avulso:450,pacote:900,pacoteSab:900,regraFds:true,fdsSoSexDom:true,minNoites:1,feriadoPct:0,vespera:true,feriados,precosData:pd,pacotesData,descontosNoites:[{min:7,pct:10},{min:28,pct:20}],limpeza:150,hospInclusos:4,hospExtra:200,hospedes:5,checkin:"13h",checkout:"11h",sinal:150,cartao:false,cartaoTaxaPct:4.98,cartaoParcelas:10}; })();
 let PAYON=false; /* pagamento pelo site (Pix e cartão na conta do Mercado Pago da casa) */
 const hol=s=>!!R.feriados[s]||(R.vespera&&!!R.feriados[add(s,1)]);
 const pkDe=s=>(R.pacotesData||[]).find(p=>s>=p.de&&s<p.ate);
