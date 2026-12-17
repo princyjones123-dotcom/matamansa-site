@@ -453,7 +453,7 @@ details.nights li{display:flex;justify-content:space-between;padding:4px 0;color
     <p class="hint" id="hint">Toque na data de entrada e depois na de saída.</p>
     <a class="btn" id="bookBtn" href="#" target="_blank" rel="noopener"><span style="display:flex;gap:10px;align-items:center"><svg><use href="#i-cal"/></svg>Reservar agora</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
     <a class="btn-wa wa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Tirar dúvidas no WhatsApp</a>
-    <ul class="perks"><li>Dias de semana e feriados: a partir de 1 noite. Fim de semana: de sexta a domingo</li><li>Diária para até 4 pessoas; a partir da 5ª, R$ 200 por noite</li><li>10% de desconto a partir de 7 noites e 20% a partir de 28</li><li>Taxa de limpeza de R$ 150 por estadia</li></ul>
+    <ul class="perks"><li>Dias de semana e feriados: a partir de 1 noite. Fim de semana: de sexta a domingo</li><li>Diária para até 4 pessoas; a partir da 5ª, R$ 200 por noite</li><li>10% de desconto a partir de 7 noites e 20% a partir de 28</li><li>Taxa de limpeza de R$ 100 por estadia</li></ul>
    </div>
   </div>
  </div>
@@ -679,7 +679,7 @@ const FQ=[
  ["Tem estacionamento?","A casa não tem vaga própria, mas a rua é asfaltada e tem vagas ao longo da rua."],
  ["O que tem perto?","Restaurantes, bares e padaria por perto, além de praia e cachoeira ou rio pertinho da casa."],
  ["Tem roupa de cama e toalhas?","Sim, roupa de cama e banho estão incluídas."],
- ["Tem taxa de limpeza ou desconto para estadias longas?","A taxa de limpeza é de R$ 150 por estadia. Estadias de 7 noites ou mais têm 10% de desconto, e de 28 noites ou mais, 20%."],
+ ["Tem taxa de limpeza ou desconto para estadias longas?","A taxa de limpeza é de R$ 100 por estadia. Estadias de 7 noites ou mais têm 10% de desconto, e de 28 noites ou mais, 20%."],
  ["Tem alguma regra da casa?","O silêncio da vizinhança é prioridade: pedimos volume baixo a partir das 22h."],
  ["Como faço a reserva?","Escolha as datas aqui no site para ver o valor de cada noite e toque em Reservar agora. A gente confirma a disponibilidade e envia como pagar pelo WhatsApp."]];
 $("#faqs").innerHTML=FQ.map(([q,a])=>`<details class="rv"><summary>${q}</summary><p>${a}</p></details>`).join("");
@@ -703,7 +703,8 @@ const R=(()=>{ const feriados={"2026-12-25":"Natal","2027-01-01":"Ano-novo","202
  put("2026-12-15","2027-03-01",400,true); put("2027-07-01","2027-08-01",450,true);
  for(const f of Object.keys(feriados)) for(const d of [add(f,-1),f]){ const w=wdOf(d); if(w!==5&&w!==6&&!emPk(d)&&!(pd[d]>400)) pd[d]=400; }
  put("2026-12-24","2026-12-26",500,false); put("2027-03-25","2027-03-28",500,false);
- return {semana:350,avulso:450,pacote:900,pacoteSab:900,regraFds:true,fdsSoSexDom:true,minNoites:1,feriadoPct:0,vespera:true,feriados,precosData:pd,pacotesData,descontosNoites:[{min:7,pct:10},{min:28,pct:20}],limpeza:150,hospInclusos:4,hospExtra:200,hospedes:5,checkin:"13h",checkout:"11h",sinal:150,cartao:false,cartaoTaxaPct:4.98,cartaoParcelas:10}; })();
+ for(const [de,ate,v] of [["2026-12-18","2026-12-19",150],["2026-12-19","2026-12-21",250],["2026-12-21","2026-12-24",347],["2026-12-24","2026-12-26",540],["2026-12-26","2026-12-27",300],["2026-12-27","2026-12-29",320],["2027-01-02","2027-01-04",635],["2027-01-04","2027-01-08",465],["2027-01-08","2027-01-10",505],["2027-01-10","2027-01-15",395],["2027-01-15","2027-01-17",480],["2027-01-17","2027-01-22",380],["2027-01-22","2027-01-24",480],["2027-01-24","2027-01-29",380],["2027-01-29","2027-01-31",480],["2027-01-31","2027-02-05",380],["2027-02-10","2027-02-12",380],["2027-02-12","2027-02-14",480],["2027-02-14","2027-02-19",380],["2027-02-19","2027-02-21",480],["2027-02-21","2027-02-26",380],["2027-02-26","2027-02-28",480],["2027-02-28","2027-03-01",380]]) put(de,ate,v,false); /* 18/12/2026 a 28/02/2027: Airbnb − R$ 50 (16/12/2026) */
+ return {semana:350,avulso:450,pacote:900,pacoteSab:900,regraFds:true,fdsSoSexDom:true,minNoites:1,feriadoPct:0,vespera:true,feriados,precosData:pd,pacotesData,descontosNoites:[{min:7,pct:10},{min:28,pct:20}],limpeza:100,hospInclusos:4,hospExtra:200,hospedes:5,checkin:"13h",checkout:"11h",sinal:150,cartao:false,cartaoTaxaPct:4.98,cartaoParcelas:10}; })();
 let PAYON=false; /* pagamento pelo site (Pix e cartão na conta do Mercado Pago da casa) */
 const hol=s=>!!R.feriados[s]||(R.vespera&&!!R.feriados[add(s,1)]);
 const pkDe=s=>(R.pacotesData||[]).find(p=>s>=p.de&&s<p.ate);
