@@ -693,6 +693,7 @@ const D=s=>new Date(s+"T00:00:00Z"), iso=d=>d.toISOString().slice(0,10), add=(s,
 const nice=s=>{const d=D(s);return `${WD[d.getUTCDay()]}, ${d.getUTCDate()} ${MO[d.getUTCMonth()].slice(0,3).toLowerCase()}`;};
 const br=s=>D(s).toLocaleDateString("pt-BR",{timeZone:"UTC"});
 const brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const sinalOf=all=>Math.min(all, +R.sinalPct>0?Math.round(all*R.sinalPct/100):R.sinal), sinalLbl=all=>(+R.sinalPct>0?`${R.sinalPct}% (${brl(sinalOf(all))})`:brl(sinalOf(all))), retPct=()=>Math.max(20,+R.sinalPct||0);
 let today=isoL(new Date()), vy=D(today).getUTCFullYear(), vm=D(today).getUTCMonth(), cin=null, cout=null, guests=2, BUSY=new Set(), ONLINE=false;
 const wdOf=s=>D(s).getUTCDay();
 /* tabela inicial (igual à configurada no painel): R$ 350 na semana, R$ 450 sexta e sábado, pacotes de Réveillon e Carnaval, preços por data */
@@ -704,7 +705,7 @@ const R=(()=>{ const feriados={"2026-12-25":"Natal","2027-01-01":"Ano-novo","202
  for(const f of Object.keys(feriados)) for(const d of [add(f,-1),f]){ const w=wdOf(d); if(w!==5&&w!==6&&!emPk(d)&&!(pd[d]>400)) pd[d]=400; }
  put("2026-12-24","2026-12-26",500,false); put("2027-03-25","2027-03-28",500,false);
  for(const [de,ate,v] of [["2026-12-18","2026-12-19",150],["2026-12-19","2026-12-21",250],["2026-12-21","2026-12-24",347],["2026-12-24","2026-12-26",540],["2026-12-26","2026-12-27",300],["2026-12-27","2026-12-29",320],["2027-01-02","2027-01-04",635],["2027-01-04","2027-01-08",465],["2027-01-08","2027-01-10",505],["2027-01-10","2027-01-15",395],["2027-01-15","2027-01-17",480],["2027-01-17","2027-01-22",380],["2027-01-22","2027-01-24",480],["2027-01-24","2027-01-29",380],["2027-01-29","2027-01-31",480],["2027-01-31","2027-02-05",380],["2027-02-10","2027-02-12",380],["2027-02-12","2027-02-14",480],["2027-02-14","2027-02-19",380],["2027-02-19","2027-02-21",480],["2027-02-21","2027-02-26",380],["2027-02-26","2027-02-28",480],["2027-02-28","2027-03-01",380]]) put(de,ate,v,false); /* 18/12/2026 a 28/02/2027: Airbnb − R$ 50 (16/12/2026) */
- return {semana:350,avulso:450,pacote:900,pacoteSab:900,regraFds:true,fdsSoSexDom:true,minNoites:1,feriadoPct:0,vespera:true,feriados,precosData:pd,pacotesData,descontosNoites:[{min:7,pct:10},{min:28,pct:20}],limpeza:100,hospInclusos:4,hospExtra:200,hospedes:5,checkin:"13h",checkout:"11h",sinal:150,cartao:false,cartaoTaxaPct:4.98,cartaoParcelas:10}; })();
+ return {semana:350,avulso:450,pacote:900,pacoteSab:900,regraFds:true,fdsSoSexDom:true,minNoites:1,feriadoPct:0,vespera:true,feriados,precosData:pd,pacotesData,descontosNoites:[{min:7,pct:10},{min:28,pct:20}],limpeza:100,hospInclusos:4,hospExtra:200,hospedes:5,checkin:"13h",checkout:"11h",sinal:150,sinalPct:30,cartao:false,cartaoTaxaPct:4.98,cartaoParcelas:10}; })();
 let PAYON=false; /* pagamento pelo site (Pix e cartão na conta do Mercado Pago da casa) */
 const hol=s=>!!R.feriados[s]||(R.vespera&&!!R.feriados[add(s,1)]);
 const pkDe=s=>(R.pacotesData||[]).find(p=>s>=p.de&&s<p.ate);
@@ -749,7 +750,7 @@ function qt(){ $("#qIn").textContent=cin?nice(cin):"—"; $("#qOut").textContent
  q.innerHTML=`<ul class="lines"><li><span>${x.n} ${x.n>1?"noites":"noite"}</span><span>${brl(x.est)}</span></li>${x.desc?`<li class="off"><span>Desconto de ${x.dpct}%</span><span>− ${brl(x.desc)}</span></li>`:""}${x.ext?`<li><span>${xg} ${xg>1?"hóspedes extras":"hóspede extra"}</span><span>${brl(x.ext)}</span></li>`:""}${x.limp?`<li><span>Taxa de limpeza</span><span>${brl(x.limp)}</span></li>`:""}<li class="tot"><span>Total</span><span>${brl(x.total)}</span></li></ul>
  <details class="nights"><summary>Ver o valor noite a noite</summary><ol>${x.L.map(l=>`<li><span>${nice(l.s)} · ${esc(l.tag)}</span><span>${brl(l.v)}</span></li>`).join("")}</ol></details>`;
  if(r){ hi.textContent=r; bb.dataset.ok=""; return; }
- Q=x; hi.textContent=PAYON?`Datas livres. Garanta com o sinal de ${brl(Math.min(R.sinal,x.total))} no Pix ou pague no cartão.`:ONLINE?"Datas livres na agenda. Envie o pedido e a gente confirma pelo WhatsApp.":"Envie o pedido e a gente confirma a disponibilidade pelo WhatsApp.";
+ Q=x; hi.textContent=PAYON?`Datas livres. Garanta com o sinal de ${sinalLbl(x.total)} no Pix ou no cartão.`:ONLINE?"Datas livres na agenda. Envie o pedido e a gente confirma pelo WhatsApp.":"Envie o pedido e a gente confirma a disponibilidade pelo WhatsApp.";
  bb.dataset.ok="1"; }
 const toast=m=>{ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),3400); };
 /* pedido: nome e WhatsApp; vai para o painel (contato novo no funil) e abre a conversa já com os dados */
@@ -779,7 +780,7 @@ let PAY={tipo:"pix",pix:"sinal",outro:"",card:"sinal"}, PARC=null, CUPOM=null;
 const descCupom=q=>CUPOM&&CUPOM.ci===cin&&CUPOM.co===cout?Math.min(q.est-q.desc,CUPOM.desconto):0;
 const totalAll=q=>q.total-descCupom(q);
 const cardVal=v=>Math.ceil(v/(1-(R.cartaoTaxaPct||4.98)/100));
-function payNow(q){ const all=totalAll(q), sinal=Math.min(R.sinal,all);
+function payNow(q){ const all=totalAll(q), sinal=sinalOf(all);
  if(PAY.tipo==="cartao"){ if(PAY.card==="sinal"&&sinal<all) return {agora:sinal,cartao:cardVal(sinal),rest:all-sinal,cardSinal:true}; return {agora:all,cartao:cardVal(all),rest:0}; }
  if(PAY.pix==="total") return {agora:all,rest:0};
  if(PAY.pix==="outro"){ const v=parseFloat(String(PAY.outro).replace(/\./g,"").replace(",",".")); if(v>0){ const ag=Math.max(sinal,Math.min(all,Math.round(v))); return {agora:ag,rest:all-ag}; } }
@@ -793,7 +794,7 @@ async function loadParc(all){ const box=$("#parc"); if(!box) return; if(PARC&&PA
 function drawParc(){ const box=$("#parc"); if(!box||!PARC) return; const ps=PARC.parcelas||[];
  box.innerHTML=ps.length?`<table class="bk-parc"><tbody>${ps.map(p=>`<tr><td>${p.n}x</td><td>${brl2(p.parcela/100)}</td><td>${p.n===1?"à vista no cartão":`total ${brl2(p.total/100)}`}</td></tr>`).join("")}</tbody></table>`:`<p class="bk-note">À vista: ${brl2(PARC.cartao/100)}. As parcelas aparecem na tela do Mercado Pago.</p>`; }
 const payload=()=>({pagamento:PAY.tipo,cartaoValor:PAY.card,pixValor:PAY.pix,pixOutro:PAY.outro,cupom:CUPOM&&CUPOM.ci===cin&&CUPOM.co===cout?CUPOM.code:""});
-function openData(){ const q=quote(cin,cout); const sn=()=>brl(Math.min(R.sinal,totalAll(q)));
+function openData(){ const q=quote(cin,cout); const sn=()=>sinalLbl(totalAll(q));
  bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="Fechar">×</button><p class="bk-k">Reserva direta · Mata Mansa</p><h3>Seus dados e pagamento</h3><div id="bkSum">${summary(q)}</div>
  <form id="bkF" novalidate>
   <label>Nome completo<input name="name" autocomplete="name" required></label>
@@ -819,7 +820,7 @@ function openData(){ const q=quote(cin,cout); const sn=()=>brl(Math.min(R.sinal,
    </div>
   </fieldset>
   <div class="bk-sign"><p class="bk-signh">Contrato e assinatura</p>
-   <p class="bk-note">Resumo: até ${R.hospedes} hóspedes; entrada a partir das ${esc(R.checkin)} e saída até as ${esc(R.checkout)}. Desistência: até 7 dias depois da reserva ou com 30 dias ou mais de antecedência, devolução de tudo; entre 29 e 7 dias, o sinal fica retido; com menos de 7 dias, retenção de 20% do total (sinal incluído).</p>
+   <p class="bk-note">Resumo: até ${R.hospedes} hóspedes; entrada a partir das ${esc(R.checkin)} e saída até as ${esc(R.checkout)}. Desistência: até 7 dias depois da reserva ou com 30 dias ou mais de antecedência, devolução de tudo; entre 29 e 7 dias, o sinal fica retido; com menos de 7 dias, retenção de ${retPct()}% do total (sinal incluído).</p>
    <button type="button" class="bk-read" id="bkCt">Ler o contrato e assinar</button>
    <div class="bk-ctbox" id="bkCtBox" hidden tabindex="0" aria-label="Contrato de locação por temporada"></div>
    <p class="bk-hint" id="bkHint" hidden>Role o contrato até o fim para liberar a assinatura.</p>
@@ -871,7 +872,7 @@ function openData(){ const q=quote(cin,cout); const sn=()=>brl(Math.min(R.sinal,
   if(!v.assinatura||nn(v.assinatura)!==nn(v.name)) return er.textContent="Para assinar, digite o seu nome completo igual ao do cadastro.";
   if(!f.accept.checked) return er.textContent="Marque que leu o contrato, concorda e assina.";
   if(!v.name.trim().includes(" ")) return er.textContent="Coloque o nome completo."; if(v.cpf.replace(/\D/g,"").length!==11) return er.textContent="Confira o CPF.";
-  if(PAY.tipo==="pix"&&PAY.pix==="outro"){ const n=parseFloat(String(PAY.outro).replace(/\./g,"").replace(",",".")); if(!(n>0)) return er.textContent="Coloque o valor do Pix que você quer pagar agora."; if(n<Math.min(R.sinal,totalAll(q))) return er.textContent=`O valor mínimo agora é ${sn()}.`; }
+  if(PAY.tipo==="pix"&&PAY.pix==="outro"){ const n=parseFloat(String(PAY.outro).replace(/\./g,"").replace(",",".")); if(!(n>0)) return er.textContent="Coloque o valor do Pix que você quer pagar agora."; if(n<sinalOf(totalAll(q))) return er.textContent=`O valor mínimo agora é ${brl(sinalOf(totalAll(q)))}.`; }
   const go=f.querySelector(".bk-go"); go.disabled=true; f.querySelector(".bk-golbl").textContent=PAY.tipo==="cartao"?"Gerando o pagamento…":"Gerando o Pix…";
   try{ const r=await fetch(`${ADMIN}/api/public/${SLUG}/book`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...v,...payload(),accept:true,leitura:{rolou:LIDO,segundos:T0?Math.round((Date.now()-T0)/1000):0},guests,check_in:cin,check_out:cout})});
    const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||"Não deu certo. Tente de novo.");
@@ -922,7 +923,7 @@ $("#mP").onclick=()=>{ vm--; if(vm<0){vm=11;vy--;} cal(); }; $("#mN").onclick=()
 $("#gM").onclick=()=>{ guests=Math.max(1,guests-1); qt(); }; $("#gPl").onclick=()=>{ guests=Math.min(R.hospedes,guests+1); qt(); };
 cal();
 async function loadAvail(){ try{ const r=await fetch(`${ADMIN}/api/public/${SLUG}/availability`,{cache:"no-store"}); if(!r.ok) throw 0; const j=await r.json(), k=j.rules||{};
- for(const f of ["semana","avulso","pacote","pacoteSab","regraFds","fdsSoSexDom","minNoites","feriadoPct","vespera","feriados","precosData","pacotesData","descontosNoites","limpeza","hospInclusos","hospExtra","hospedes","checkin","checkout","sinal","cartao","cartaoTaxaPct","cartaoParcelas"]) if(k[f]!==undefined&&k[f]!==null) R[f]=k[f];
+ for(const f of ["semana","avulso","pacote","pacoteSab","regraFds","fdsSoSexDom","minNoites","feriadoPct","vespera","feriados","precosData","pacotesData","descontosNoites","limpeza","hospInclusos","hospExtra","hospedes","checkin","checkout","sinal","sinalPct","cartao","cartaoTaxaPct","cartaoParcelas"]) if(k[f]!==undefined&&k[f]!==null) R[f]=k[f];
  BUSY=new Set(j.busy||[]); if(j.today) today=j.today; ONLINE=true; PAYON=!!j.pix; guests=Math.min(guests,R.hospedes); if(cin&&cout&&!free(cin,cout)) cin=cout=null; cal(); }catch(e){ ONLINE=false; } }
 loadAvail(); setInterval(()=>{ if(!document.hidden&&!pd.classList.contains("on")&&!bk.classList.contains("on")) loadAvail(); },60000);
 
