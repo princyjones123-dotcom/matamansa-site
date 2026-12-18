@@ -214,9 +214,9 @@ h2{font-size:clamp(34px,5.2vw,54px)}
    </div>
   </div>
   <div class="pics">
-   <figure class="t rv" data-par="-.06"><img src="/img/varanda-redes-trelica-m.webp" alt="Varanda com redes e treliça de madeira, com a luz da mata passando" loading="lazy" style="object-position:50% 40%"><figcaption>Varanda</figcaption></figure>
-   <figure class="a rv" style="--rd:.12s" data-par=".05"><img src="/img/varanda-espreguicadeira-mata-m.webp" alt="Espreguiçadeira na varanda de madeira, de frente para a mata" loading="lazy"><figcaption>Vista da mata</figcaption></figure>
-   <figure class="b rv" style="--rd:.22s" data-par=".08"><img src="/img/sala-rede-m.webp" alt="Sala integrada com rede, sofá e cozinha" loading="lazy" style="object-position:40% 50%"><figcaption>Sala</figcaption></figure>
+   <figure class="t rv" data-par="-.06"><img src="/img/ed-varanda-sol-m.webp" alt="Varanda de madeira com espreguiçadeira e o sol entrando pela mata" loading="lazy" style="object-position:62% 50%"><figcaption>Varanda</figcaption></figure>
+   <figure class="a rv" style="--rd:.12s" data-par=".05"><img src="/img/ed-varanda-quarto-m.webp" alt="Espreguiçadeira na varanda de madeira, de frente para a mata" loading="lazy"><figcaption>Vista da mata</figcaption></figure>
+   <figure class="b rv" style="--rd:.22s" data-par=".08"><img src="/img/ed-sala-rede-m.webp" alt="Sala integrada com rede, sofá e cozinha" loading="lazy" style="object-position:40% 50%"><figcaption>Sala</figcaption></figure>
   </div>
  </div>
  <div class="rede" aria-hidden="true"><svg viewBox="0 0 560 120" id="redeSvg">
@@ -381,7 +381,7 @@ h2{font-size:clamp(34px,5.2vw,54px)}
    </div>
    <div class="go rv"><a class="btn-line" href="https://maps.app.goo.gl/5HaxovXgkJsKLFT16" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>Ver no Google Maps</a></div>
   </div>
-  <div class="frame rv" style="--rd:.15s"><img src="/img/varanda-quarto-mata-m.webp" alt="Varanda do quarto com cadeira de praia e a mata em volta" loading="lazy" data-par=".04"><span class="tag">O som da mata, da varanda</span></div>
+  <div class="frame rv" style="--rd:.15s"><img src="/img/ed-varanda-espreguicadeira-m.webp" alt="Varanda do quarto com cadeira de praia e a mata em volta" loading="lazy" data-par=".04"><span class="tag">O som da mata, da varanda</span></div>
  </div>
 </section>
 
@@ -666,11 +666,13 @@ ob.onclick=()=>setMenu(true); $("#closeMenu").onclick=()=>setMenu(false); menu.q
 /* ---- Abertura: cenas com transição de persiana ---- */
 const SL=[
  {v:"varanda-mata",cap:"A varanda, de frente para a mata",d:6},
- {i:"varanda-redes-trelica",cap:"Redes pela casa toda",kx:"0",ky:"-2%"},
+ {i:"ed-varanda-quarto",cap:"Quarto com varanda",kx:"2%",ky:"0"},
+ {i:"ed-sala-rede",cap:"Sala integrada, com rede",kx:"-1%",ky:"1%"},
  {v:"cozinha",cap:"Cozinha completa",d:5},
- {i:"quarto-luz",cap:"Quarto com varanda",kx:"2%",ky:"0"},
- {i:"sala-rede",cap:"Sala integrada, com rede",kx:"-1%",ky:"1%"},
- {i:"varanda-espreguicadeira-mata",cap:"Espreguiçadeira na varanda",kx:"-2%",ky:"1%"}];
+ {i:"ed-quarto",cap:"Quarto aberto para a mata",kx:"1%",ky:"-1%"},
+ {i:"ed-varanda-sol",cap:"A varanda, de frente para a mata",kx:"-2%",ky:"1%"},
+ {i:"ed-sala-cozinha",cap:"Cozinha completa",kx:"1%",ky:"1%"},
+ {i:"varanda-redes-trelica",cap:"Redes pela casa toda",kx:"0",ky:"-2%"}];
 SL.forEach(x=>x.cap=t(x.cap));
 const box=$("#slides"), segs=$("#segs"), cap=$("#cap"), hero=$("#inicio");
 box.innerHTML=SL.map((s,k)=>`<div class="slide" data-k="${k}" style="--kx:${s.kx||0};--ky:${s.ky||0}">${s.v?`<video muted playsinline preload="${k?"none":"auto"}" poster="/video/${s.v}.webp" src="/video/${s.v}.mp4"></video>`:`<picture><source media="(max-width:700px)" srcset="/img/${s.i}-m.webp"><img src="/img/${s.i}.webp" alt="${esc(s.cap)}" ${k?'loading="lazy"':""}></picture>`}</div>`).join("");
@@ -703,11 +705,11 @@ $("#amen").innerHTML=AM.map(([n,s,ic],i)=>`<li class="rv" style="--rd:${(i%4*.07
 
 /* ---- Ambientes ---- */
 const RO=[
- {n:"Varanda",s:"Redes, espreguiçadeira e a mata ao lado",f:["varanda-espreguicadeira-mata","varanda-redes-trelica","varanda-quarto-mata","corredor-varanda-rede","arte-rede-varanda","varanda-deck-trelica"],p:"50% 55%"},
- {n:"Sala",s:"Sofá, rede e smart TV, integrada à cozinha",f:["sala-sofa","sala-rede","sala-integrada","sala-cozinha","sala-cozinha-varanda"],p:"40% 60%"},
- {n:"Cozinha",s:"Completa, com mesa de jantar",f:["cozinha","cozinha-bancada","cozinha-mesa-madeira","mesa-jantar","mesa-jantar-varanda","sala-cozinha-geral"],p:"60% 50%"},
- {n:"Quarto",s:"Cama de casal, ar-condicionado e varanda",f:["quarto-luz","quarto-varanda","quarto-armario","quarto-mesa-trabalho"],p:"45% 60%"},
- {n:"Banheiro",s:"Box de vidro e ducha",f:["banheiro-quarto","banheiro"],p:"50% 50%"}];
+ {n:"Varanda",s:"Redes, espreguiçadeira e a mata ao lado",f:["ed-varanda-quarto","ed-varanda-espreguicadeira","ed-varanda-sol","ed-varanda-rede","varanda-espreguicadeira-mata","varanda-redes-trelica","varanda-quarto-mata","corredor-varanda-rede","arte-rede-varanda","varanda-deck-trelica"],p:"50% 55%"},
+ {n:"Sala",s:"Sofá, rede e smart TV, integrada à cozinha",f:["ed-sala-rede","ed-sala-cozinha","ed-sofa","sala-sofa","sala-rede","sala-integrada","sala-cozinha","sala-cozinha-varanda"],p:"40% 60%"},
+ {n:"Cozinha",s:"Completa, com mesa de jantar",f:["ed-cozinha","ed-mesa","ed-mesa-corredor","ed-cozinha-detalhe","cozinha","cozinha-bancada","cozinha-mesa-madeira","mesa-jantar","mesa-jantar-varanda","sala-cozinha-geral"],p:"60% 50%"},
+ {n:"Quarto",s:"Cama de casal, ar-condicionado e varanda",f:["ed-quarto","ed-quarto-2","ed-quarto-trabalho","quarto-luz","quarto-varanda","quarto-armario","quarto-mesa-trabalho"],p:"45% 60%"},
+ {n:"Banheiro",s:"Box de vidro e ducha",f:["ed-banheiro","banheiro-quarto","banheiro"],p:"50% 50%"}];
 RO.forEach(x=>{x.n=t(x.n);x.s=t(x.s);});
 const PN=$("#panels");
 PN.innerHTML=RO.map((r,i)=>`<button class="panel rv${i===0?" open":""}" style="--rd:${(i*.07).toFixed(2)}s" data-i="${i}" aria-label="${esc(t("Ver fotos: {n}",{n:r.n}))}"><img src="/img/${r.f[0]}-m.webp" alt="" loading="lazy" style="object-position:${r.p}"><span class="nm"><b>${r.n}</b><small>${r.s}</small><span class="n">${t("{n} fotos",{n:r.f.length})}</span></span></button>`).join("");
@@ -728,9 +730,9 @@ addEventListener("keydown",e=>{ if(!gal.classList.contains("on")) return; if(e.k
 
 /* ---- Para quem ---- */
 const QU=[
- ["Casais","Varanda com redes, silêncio da mata e tempo a dois.","quarto-varanda"],
- ["Famílias","Até 5 hóspedes, com cama de casal, colchão extra e sofá.","sala-integrada"],
- ["Trabalho remoto","Wi-Fi, mesa de trabalho e ar-condicionado no quarto.","quarto-mesa-trabalho"],
+ ["Casais","Varanda com redes, silêncio da mata e tempo a dois.","ed-quarto"],
+ ["Famílias","Até 5 hóspedes, com cama de casal, colchão extra e sofá.","ed-sala-cozinha"],
+ ["Trabalho remoto","Wi-Fi, mesa de trabalho e ar-condicionado no quarto.","ed-quarto-trabalho"],
  ["Ensaios fotográficos","Treliças, madeira e luz natural. Combine a locação com a gente.","varanda-redes-trelica"]];
 $("#cards").innerHTML=QU.map(([ti,p,f],i)=>`<article class="card rv" style="--rd:${(i*.08).toFixed(2)}s"><div class="ph"><img src="/img/${f}-m.webp" alt="" loading="lazy"></div><div><b>${t(ti)}</b><p>${t(p)}</p>${i===3?`<a href="${wa(t("Quero combinar a casa para um ensaio fotográfico."))}" target="_blank" rel="noopener">${t("Combinar ensaio")}<svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>`:""}</div></article>`).join("");
 
