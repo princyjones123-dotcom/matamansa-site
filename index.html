@@ -512,6 +512,10 @@ details.nights li{display:flex;justify-content:space-between;padding:4px 0;color
 .bk-rad{display:flex!important;gap:10px;align-items:flex-start;background:#fff;border:1px solid rgba(123,79,43,.18);border-radius:14px;padding:12px;margin-top:8px!important;color:var(--cinza)}
 .bk-rad b{color:var(--tinta)}.bk-rad input{margin-top:4px;accent-color:var(--madeira)}
 .bk-outro{margin-top:8px!important}
+#bkF [hidden]{display:none!important}
+.bk-lbl{font-size:13.5px;color:var(--cinza);margin:14px 0 6px}.bk-doc{margin-bottom:0}.bk-doc button{font-size:13.5px;padding:0 8px;line-height:1.2}
+#bkF select{display:block;width:100%;margin-top:4px;min-height:48px;border-radius:12px;border:1px solid rgba(123,79,43,.3);background:#fff;padding:0 10px;font:16px var(--sans);color:var(--tinta)}
+.bk-rest{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(123,79,43,.25)}
 .bk-parc{width:100%;font-size:14px;border-collapse:collapse;margin-top:8px}.bk-parc td{padding:6px 4px;border-bottom:1px solid rgba(123,79,43,.12)}
 .bk-sign{margin-top:18px;padding-top:14px;border-top:1px solid rgba(123,79,43,.15)}
 .bk-read{width:100%;min-height:48px;border-radius:999px;border:1px solid var(--madeira);color:var(--madeira);font-weight:600;margin-top:8px}
@@ -737,7 +741,7 @@ const R=(()=>{ const feriados={"2026-12-25":"Natal","2027-01-01":"Ano-novo","202
  for(const f of Object.keys(feriados)) for(const d of [add(f,-1),f]){ const w=wdOf(d); if(w!==5&&w!==6&&!emPk(d)&&!(pd[d]>400)) pd[d]=400; }
  put("2026-12-24","2026-12-26",500,false); put("2027-03-25","2027-03-28",500,false);
  for(const [de,ate,v] of [["2026-12-18","2026-12-19",150],["2026-12-19","2026-12-21",250],["2026-12-21","2026-12-24",347],["2026-12-24","2026-12-26",540],["2026-12-26","2026-12-27",300],["2026-12-27","2026-12-29",320],["2027-01-02","2027-01-04",635],["2027-01-04","2027-01-08",465],["2027-01-08","2027-01-10",505],["2027-01-10","2027-01-15",395],["2027-01-15","2027-01-17",480],["2027-01-17","2027-01-22",380],["2027-01-22","2027-01-24",480],["2027-01-24","2027-01-29",380],["2027-01-29","2027-01-31",480],["2027-01-31","2027-02-05",380],["2027-02-10","2027-02-12",380],["2027-02-12","2027-02-14",480],["2027-02-14","2027-02-19",380],["2027-02-19","2027-02-21",480],["2027-02-21","2027-02-26",380],["2027-02-26","2027-02-28",480],["2027-02-28","2027-03-01",380]]) put(de,ate,v,false); /* 18/12/2026 a 28/02/2027: Airbnb − R$ 50 (16/12/2026) */
- return {semana:350,avulso:450,pacote:900,pacoteSab:900,regraFds:true,fdsSoSexDom:true,minNoites:1,feriadoPct:0,vespera:true,feriados,precosData:pd,pacotesData,descontosNoites:[{min:7,pct:10},{min:28,pct:20}],limpeza:100,hospInclusos:4,hospExtra:200,hospedes:5,checkin:"13h",checkout:"11h",sinal:150,sinalPct:30,cartao:false,cartaoTaxaPct:4.98,cartaoParcelas:10}; })();
+ return {semana:350,avulso:450,pacote:900,pacoteSab:900,regraFds:true,fdsSoSexDom:true,minNoites:1,feriadoPct:0,vespera:true,feriados,precosData:pd,pacotesData,descontosNoites:[{min:7,pct:10},{min:28,pct:20}],limpeza:100,hospInclusos:4,hospExtra:200,hospedes:5,checkin:"13h",checkout:"11h",sinal:150,sinalPct:30,soSinal:true,restanteFormas:["pix","cartao"],docEstrangeiro:true,cartao:false,cartaoTaxaPct:4.98,cartaoParcelas:10}; })();
 let PAYON=false; /* pagamento pelo site (Pix e cartão na conta do Mercado Pago da casa) */
 const hol=s=>!!R.feriados[s]||(R.vespera&&!!R.feriados[add(s,1)]);
 const pkDe=s=>(R.pacotesData||[]).find(p=>s>=p.de&&s<p.ate);
@@ -811,11 +815,14 @@ addEventListener("keydown",e=>{ if(e.key==="Escape"&&bk.classList.contains("on")
 const cpfMask=v=>v.replace(/\D/g,"").slice(0,11).replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");
 const brl2=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const hr=h=>{ const m=String(h||"").match(/^(\d{1,2})h(\d{2})?$/); if(!m||LANG==="pt") return h; const H=+m[1], M=m[2]||"00"; return LANG==="en"?`${H%12||12}${M!=="00"?":"+M:""} ${H<12?"AM":"PM"}`:LANG==="fr"?`${H}h${M!=="00"?M:""}`:`${H}:${M}`; };
-let PAY={tipo:"pix",pix:"sinal",outro:"",card:"sinal"}, PARC=null, CUPOM=null;
+let PAY={tipo:"pix",pix:"sinal",outro:"",card:"sinal"}, PARC=null, CUPOM=null, DOC=null, RESTF=null;
+/* documento: CPF ou, quando a casa aceita, documento estrangeiro (padrão nas páginas em outros idiomas) */
+const docTipo=()=>R.docEstrangeiro?(DOC||(LANG==="pt"?"cpf":"estrangeiro")):"cpf";
+const pedeRest=()=>!!R.soSinal&&(R.restanteFormas||[]).length>0;
 const descCupom=q=>CUPOM&&CUPOM.ci===cin&&CUPOM.co===cout?Math.min(q.est-q.desc,CUPOM.desconto):0;
 const totalAll=q=>q.total-descCupom(q);
 const cardVal=v=>Math.ceil(v/(1-(R.cartaoTaxaPct||4.98)/100));
-function payNow(q){ const all=totalAll(q), sinal=sinalOf(all);
+function payNow(q){ const all=totalAll(q), sinal=sinalOf(all); if(R.soSinal){ PAY.pix="sinal"; PAY.card="sinal"; }
  if(PAY.tipo==="cartao"){ if(PAY.card==="sinal"&&sinal<all) return {agora:sinal,cartao:cardVal(sinal),rest:all-sinal,cardSinal:true}; return {agora:all,cartao:cardVal(all),rest:0}; }
  if(PAY.pix==="total") return {agora:all,rest:0};
  if(PAY.pix==="outro"){ const v=parseFloat(String(PAY.outro).replace(/\./g,"").replace(",",".")); if(v>0){ const ag=Math.max(sinal,Math.min(all,Math.round(v))); return {agora:ag,rest:all-ag}; } }
@@ -828,12 +835,15 @@ async function loadParc(all){ const box=$("#parc"); if(!box) return; if(PARC&&PA
  try{ const r=await fetch(`${ADMIN}/api/public/${SLUG}/parcelas?valor=${Math.round(all*100)}`); const j=await r.json(); if(!r.ok) throw 0; PARC={base:all,...j}; }catch(e){ PARC={base:all,cartao:Math.round(cardVal(all)*100),parcelas:[]}; } drawParc(); }
 function drawParc(){ const box=$("#parc"); if(!box||!PARC) return; const ps=PARC.parcelas||[];
  box.innerHTML=ps.length?`<table class="bk-parc"><tbody>${ps.map(p=>`<tr><td>${p.n}x</td><td>${brl2(p.parcela/100)}</td><td>${p.n===1?t("à vista no cartão"):t("total {v}",{v:brl2(p.total/100)})}</td></tr>`).join("")}</tbody></table>`:`<p class="bk-note">${t("À vista: {v}. As parcelas aparecem na tela do Mercado Pago.",{v:brl2(PARC.cartao/100)})}</p>`; }
-const payload=()=>({pagamento:PAY.tipo,cartaoValor:PAY.card,pixValor:PAY.pix,pixOutro:PAY.outro,cupom:CUPOM&&CUPOM.ci===cin&&CUPOM.co===cout?CUPOM.code:""});
+const payload=()=>({lang:LANG,docTipo:docTipo(),restanteForma:RESTF||"",pagamento:PAY.tipo,cartaoValor:PAY.card,pixValor:PAY.pix,pixOutro:PAY.outro,cupom:CUPOM&&CUPOM.ci===cin&&CUPOM.co===cout?CUPOM.code:""});
 function openData(){ const q=quote(cin,cout); const sn=()=>sinalLbl(totalAll(q));
  bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="${t("Fechar")}">×</button><p class="bk-k">${t("Reserva direta · Mata Mansa")}</p><h3>${t("Seus dados e pagamento")}</h3><div id="bkSum">${summary(q)}</div>
  <form id="bkF" novalidate>
   <label>${t("Nome completo")}<input name="name" autocomplete="name" required></label>
-  <div class="bk-2"><label>${t("CPF")}<input name="cpf" inputmode="numeric" autocomplete="off" required></label><label>WhatsApp<input name="phone" inputmode="tel" autocomplete="tel" placeholder="${LANG==="pt"?"(73) 9…":"+55 21 9…"}" required></label></div>${LANG!=="pt"?`<p class="bk-note">${t("Não tem CPF? Fale com a gente no WhatsApp e a gente faz a reserva para você.")}</p>`:""}
+  <label>WhatsApp<input name="phone" inputmode="tel" autocomplete="tel" placeholder="${LANG==="pt"?"(73) 9…":"+55 21 9…"}" required></label>
+  ${R.docEstrangeiro?`<p class="bk-lbl">${t("Documento")}</p><div class="bk-seg bk-doc" role="radiogroup" aria-label="${t("Documento")}"><button type="button" role="radio" data-doc="cpf">${t("CPF (brasileiro)")}</button><button type="button" role="radio" data-doc="estrangeiro">${t("Passaporte ou documento estrangeiro")}</button></div>`:""}
+  <label id="docCpf">${t("CPF")}<input name="cpf" inputmode="numeric" autocomplete="off"></label>
+  ${R.docEstrangeiro?`<div id="docExt" hidden><div class="bk-2"><label>${t("Tipo de documento")}<select name="docEstTipo"><option value="passaporte">${t("Passaporte")}</option><option value="identidade">${t("Documento de identidade")}</option></select></label><label>${t("País do documento")}<input name="docPais" autocomplete="country-name"></label></div><label>${t("Número do documento")}<input name="docNumero" autocomplete="off" autocapitalize="characters"></label></div>`:""}
   <label>${t("E-mail")}<input name="email" type="email" autocomplete="email" required></label>
   <label>${t("Endereço completo")}<input name="address" autocomplete="street-address"></label>
   ${guests>1?`<label>${t("Nomes dos acompanhantes")}<input name="companion"></label>`:""}
@@ -844,18 +854,19 @@ function openData(){ const q=quote(cin,cout); const sn=()=>sinalLbl(totalAll(q))
    <div class="bk-seg" role="radiogroup" aria-label="${t("Forma de pagamento")}"><button type="button" role="radio" data-pay="pix">Pix</button>${R.cartao!==false?`<button type="button" role="radio" data-pay="cartao">${t("Cartão de crédito")}</button>`:""}</div>
    <div id="payPix">
     <label class="bk-rad"><input type="radio" name="pixValor" value="sinal"><span><b class="sn">${t("Sinal de {s} agora",{s:sn()})}</b><br>${t("O restante você paga até o check-in; a gente avisa perto da data.")}</span></label>
-    <label class="bk-rad"><input type="radio" name="pixValor" value="outro"><span><b>${t("Outro valor agora")}</b><br>${t("A partir de {s}; o restante até o check-in.",{s:sn()})}<input class="bk-outro" name="pixOutro" inputmode="decimal" placeholder="${t("Valor em R$")}" aria-label="${t("Valor do Pix agora")}"></span></label>
-    <label class="bk-rad"><input type="radio" name="pixValor" value="total"><span><b>${t("Valor total agora")}</b><br>${t("Paga tudo de uma vez e não fica nada para depois.")}</span></label>
+    ${R.soSinal?"":`<label class="bk-rad"><input type="radio" name="pixValor" value="outro"><span><b>${t("Outro valor agora")}</b><br>${t("A partir de {s}; o restante até o check-in.",{s:sn()})}<input class="bk-outro" name="pixOutro" inputmode="decimal" placeholder="${t("Valor em R$")}" aria-label="${t("Valor do Pix agora")}"></span></label>
+    <label class="bk-rad"><input type="radio" name="pixValor" value="total"><span><b>${t("Valor total agora")}</b><br>${t("Paga tudo de uma vez e não fica nada para depois.")}</span></label>`}
    </div>
    <div id="payCard" hidden>
     <label class="bk-rad"><input type="radio" name="cardValor" value="sinal"><span><b class="sn">${t("Sinal de {s} no cartão",{s:sn()})}</b><br>${t("O restante você paga até o check-in.")}</span></label>
-    <label class="bk-rad"><input type="radio" name="cardValor" value="total"><span><b>${t("Valor total no cartão")}</b><br>${t("Paga tudo de uma vez, em até {n}x.",{n:R.cartaoParcelas||10})}</span></label>
+    ${R.soSinal?"":`<label class="bk-rad"><input type="radio" name="cardValor" value="total"><span><b>${t("Valor total no cartão")}</b><br>${t("Paga tudo de uma vez, em até {n}x.",{n:R.cartaoParcelas||10})}</span></label>`}
     <p class="bk-note">${t("No cartão, o valor inclui a taxa da operadora. Parcelando, o Mercado Pago cobra juros em cada parcela. No Pix não tem acréscimo.")}</p>
     <div id="parc"></div>
    </div>
+   ${pedeRest()?`<div class="bk-rest" id="bkRest"><p class="bk-signh">${t("Como você quer pagar o restante?")}</p><p class="bk-note" id="restTxt"></p>${R.restanteFormas.map(x=>`<label class="bk-rad"><input type="radio" name="restanteForma" value="${esc(x)}"><span><b>${x==="cartao"?t("Cartão de crédito"):"Pix"}</b><br>${x==="cartao"?t("A gente envia o link de pagamento perto da data (com a taxa da operadora)."):t("A gente envia a chave Pix perto da data, sem acréscimo.")}</span></label>`).join("")}</div>`:""}
   </fieldset>
   <div class="bk-sign"><p class="bk-signh">${t("Contrato e assinatura")}</p>
-   <p class="bk-note">${t("Resumo: até {n} hóspedes; entrada a partir das {ci} e saída até as {co}. Desistência: até 7 dias depois da reserva ou com 30 dias ou mais de antecedência, devolução de tudo; entre 29 e 7 dias, o sinal fica retido; com menos de 7 dias, retenção de {p}% do total (sinal incluído).",{n:R.hospedes,ci:esc(hr(R.checkin)),co:esc(hr(R.checkout)),p:retPct()})}</p>${LANG!=="pt"?`<p class="bk-note">${t("O contrato é em português, conforme a lei brasileira.")}</p>`:""}
+   <p class="bk-note">${t("Resumo: até {n} hóspedes; entrada a partir das {ci} e saída até as {co}. Desistência: até 7 dias depois da reserva ou com 30 dias ou mais de antecedência, devolução de tudo; entre 29 e 7 dias, o sinal fica retido; com menos de 7 dias, retenção de {p}% do total (sinal incluído).",{n:R.hospedes,ci:esc(hr(R.checkin)),co:esc(hr(R.checkout)),p:retPct()})}</p>
    <button type="button" class="bk-read" id="bkCt">${t("Ler o contrato e assinar")}</button>
    <div class="bk-ctbox" id="bkCtBox" hidden tabindex="0" aria-label="${t("Contrato de locação por temporada")}"></div>
    <p class="bk-hint" id="bkHint" hidden>${t("Role o contrato até o fim para liberar a assinatura.")}</p>
@@ -868,17 +879,21 @@ function openData(){ const q=quote(cin,cout); const sn=()=>sinalLbl(totalAll(q))
   <p class="bk-note">${t("As datas só ficam reservadas quando o pagamento é confirmado. Seus dados vão só para o contrato da estadia.")}</p>
  </form></div>`;
  bk.classList.add("on"); document.documentElement.style.overflow="hidden";
- const f=$("#bkF"); f.cpf.addEventListener("input",e=>e.target.value=cpfMask(e.target.value)); f.phone.addEventListener("input",e=>e.target.value=telMask(e.target.value));
+ const f=$("#bkF"); f.cpf.addEventListener("input",e=>e.target.value=cpfMask(e.target.value));
+ const updDoc=()=>{ const d=docTipo(); bk.querySelectorAll("[data-doc]").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.doc===d))); $("#docCpf").hidden=d!=="cpf"; if($("#docExt")) $("#docExt").hidden=d!=="estrangeiro"; };
+ bk.querySelectorAll("[data-doc]").forEach(b=>b.onclick=()=>{ DOC=b.dataset.doc; updDoc(); }); updDoc();
+ f.querySelectorAll('input[name="restanteForma"]').forEach(r=>{ r.checked=r.value===RESTF; r.onchange=()=>{ RESTF=r.value; }; }); f.phone.addEventListener("input",e=>e.target.value=telMask(e.target.value));
  const lbl=()=>{ const pn=payNow(q); return PAY.tipo==="cartao"?(pn.cardSinal?t("Pagar o sinal de {v} no cartão",{v:brl(pn.cartao)}):t("Pagar {v} no cartão",{v:brl(pn.cartao)})):t("Gerar o Pix de {v}",{v:brl(pn.agora)}); };
  const upd=()=>{ bk.querySelectorAll("[data-pay]").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.pay===PAY.tipo))); $("#payPix").hidden=PAY.tipo!=="pix"; $("#payCard").hidden=PAY.tipo!=="cartao";
-  f.querySelectorAll('input[name="cardValor"]').forEach(r=>r.checked=r.value===PAY.card); f.querySelectorAll('input[name="pixValor"]').forEach(r=>r.checked=r.value===PAY.pix); f.pixOutro.disabled=PAY.pix!=="outro";
+  f.querySelectorAll('input[name="cardValor"]').forEach(r=>r.checked=r.value===PAY.card); f.querySelectorAll('input[name="pixValor"]').forEach(r=>r.checked=r.value===PAY.pix); if(f.pixOutro) f.pixOutro.disabled=PAY.pix!=="outro";
   f.querySelectorAll("b.sn").forEach((b,i)=>b.textContent=i?t("Sinal de {s} no cartão",{s:sn()}):t("Sinal de {s} agora",{s:sn()}));
-  $("#bkSum").innerHTML=summary(q); f.querySelector(".bk-golbl").textContent=lbl(); if(PAY.tipo==="cartao") loadParc(payNow(q).agora); };
+  $("#bkSum").innerHTML=summary(q); f.querySelector(".bk-golbl").textContent=lbl(); if(PAY.tipo==="cartao") loadParc(payNow(q).agora);
+  if($("#restTxt")) $("#restTxt").textContent=t("O restante ({v}) é pago até o check-in. Escolha agora como prefere; a data a gente combina com você.",{v:brl(payNow(q).rest)}); };
  bk.querySelectorAll("[data-pay]").forEach(b=>b.onclick=()=>{ PAY.tipo=b.dataset.pay; upd(); });
  f.querySelectorAll('input[name="cardValor"]').forEach(r=>r.onchange=()=>{ PAY.card=r.value; upd(); });
  f.querySelectorAll('input[name="pixValor"]').forEach(r=>r.onchange=()=>{ PAY.pix=r.value; upd(); if(PAY.pix==="outro") f.pixOutro.focus(); });
- f.pixOutro.value=PAY.outro; f.pixOutro.addEventListener("focus",()=>{ if(PAY.pix!=="outro"){ PAY.pix="outro"; upd(); } });
- f.pixOutro.addEventListener("input",e=>{ PAY.outro=e.target.value.replace(/[^\d,.]/g,""); e.target.value=PAY.outro; $("#bkSum").innerHTML=summary(q); f.querySelector(".bk-golbl").textContent=lbl(); });
+ if(f.pixOutro){ f.pixOutro.value=PAY.outro; f.pixOutro.addEventListener("focus",()=>{ if(PAY.pix!=="outro"){ PAY.pix="outro"; upd(); } });
+ f.pixOutro.addEventListener("input",e=>{ PAY.outro=e.target.value.replace(/[^\d,.]/g,""); e.target.value=PAY.outro; $("#bkSum").innerHTML=summary(q); f.querySelector(".bk-golbl").textContent=lbl(); }); }
  const cpIn=$("#cpIn"), cpAp=$("#cpAp"), cpMsg=$("#cpMsg");
  cpIn.addEventListener("input",()=>{ cpIn.value=cpIn.value.toUpperCase().replace(/\s+/g,""); });
  cpIn.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); cpAp.click(); } });
@@ -895,7 +910,7 @@ function openData(){ const q=quote(cin,cout); const sn=()=>sinalLbl(totalAll(q))
  const checkFim=()=>{ const box=$("#bkCtBox"); if(!LIDO&&box.scrollTop+box.clientHeight>=box.scrollHeight-24){ LIDO=true; $("#bkHint").hidden=true; $("#bkSig").hidden=false; } };
  $("#bkCtBox").addEventListener("scroll",checkFim,{passive:true});
  $("#bkCt").addEventListener("click",async e=>{ e.preventDefault(); const er=$("#bkErr"); er.textContent=""; const v0=Object.fromEntries(new FormData(f));
-  if(!v0.name.trim().includes(" ")) return er.textContent=t("Antes de ler o contrato, coloque o nome completo."); if(v0.cpf.replace(/\D/g,"").length!==11) return er.textContent=t("Antes de ler o contrato, confira o CPF.");
+  if(!v0.name.trim().includes(" ")) return er.textContent=t("Antes de ler o contrato, coloque o nome completo."); { const de=(docTipo()==="cpf"?(v0.cpf.replace(/\D/g,"").length!==11?t("Antes de ler o contrato, confira o CPF."):""):(String(v0.docNumero||"").trim().length<4?t("Antes de ler o contrato, confira o número do documento."):String(v0.docPais||"").trim().length<2?t("Antes de ler o contrato, informe o país do documento."):"")); if(de) return er.textContent=de; }
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v0.email.trim())) return er.textContent=t("Antes de ler o contrato, confira o e-mail."); if(v0.phone.replace(/\D/g,"").length<10) return er.textContent=t("Antes de ler o contrato, confira o WhatsApp com DDD.");
   const box=$("#bkCtBox"); box.hidden=false; box.innerHTML=`<p>${t("Carregando o contrato…")}</p>`; $("#bkCt").textContent=t("Atualizar o contrato com os meus dados");
   try{ const v=Object.fromEntries(new FormData(f)); const r=await fetch(`${ADMIN}/api/public/${SLUG}/contract-preview`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...v,...payload(),guests,check_in:cin,check_out:cout})}); const j=await r.json(); if(!r.ok) throw 0;
@@ -906,7 +921,9 @@ function openData(){ const q=quote(cin,cout); const sn=()=>sinalLbl(totalAll(q))
   if(!LIDO){ er.textContent=$("#bkCtBox").hidden?t("Toque em \"Ler o contrato e assinar\" e role o contrato até o fim."):t("Role o contrato até o fim para assinar."); $("#bkCt").scrollIntoView({block:"center"}); return; }
   if(!v.assinatura||nn(v.assinatura)!==nn(v.name)) return er.textContent=t("Para assinar, digite o seu nome completo igual ao do cadastro.");
   if(!f.accept.checked) return er.textContent=t("Marque que leu o contrato, concorda e assina.");
-  if(!v.name.trim().includes(" ")) return er.textContent=t("Coloque o nome completo."); if(v.cpf.replace(/\D/g,"").length!==11) return er.textContent=t("Confira o CPF.");
+  if(!v.name.trim().includes(" ")) return er.textContent=t("Coloque o nome completo."); if(docTipo()==="cpf"&&v.cpf.replace(/\D/g,"").length!==11) return er.textContent=t("Confira o CPF.");
+  if(docTipo()==="estrangeiro"&&(String(v.docNumero||"").trim().length<4||String(v.docPais||"").trim().length<2)) return er.textContent=t("Confira o número e o país do documento.");
+  if(pedeRest()&&payNow(q).rest>0&&!RESTF){ $("#bkRest").scrollIntoView({block:"center"}); return er.textContent=t("Escolha como você quer pagar o restante."); }
   if(PAY.tipo==="pix"&&PAY.pix==="outro"){ const n=parseFloat(String(PAY.outro).replace(/\./g,"").replace(",",".")); if(!(n>0)) return er.textContent=t("Coloque o valor do Pix que você quer pagar agora."); if(n<sinalOf(totalAll(q))) return er.textContent=t("O valor mínimo agora é {v}.",{v:brl(sinalOf(totalAll(q)))}); }
   const go=f.querySelector(".bk-go"); go.disabled=true; f.querySelector(".bk-golbl").textContent=PAY.tipo==="cartao"?t("Gerando o pagamento…"):t("Gerando o Pix…");
   try{ const r=await fetch(`${ADMIN}/api/public/${SLUG}/book`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...v,...payload(),accept:true,leitura:{rolou:LIDO,segundos:T0?Math.round((Date.now()-T0)/1000):0},guests,check_in:cin,check_out:cout})});
@@ -946,7 +963,7 @@ function done(j){ j.pending=false; clearInterval(poll); clearInterval(timer);
  <p class="bk-lead">${t("{a} a {b} estão reservados para você. O contrato foi assinado eletronicamente; guarde a sua cópia.",{a:nice(j.ci),b:nice(j.co)})}</p>
  <a class="btn bk-go" href="${esc(j.contract_url)}" target="_blank" rel="noopener"><span>${t("Ver e baixar o contrato (PDF)")}</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
  <a class="btn-wa" href="${wa(msg)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>${t("Avisar no WhatsApp")}</a></div>`;
- try{ localStorage.removeItem("mm_cur"); }catch(x){} PAY={tipo:"pix",pix:"sinal",outro:"",card:"sinal"}; CUPOM=null; cin=cout=null; loadAvail(); }
+ try{ localStorage.removeItem("mm_cur"); }catch(x){} PAY={tipo:"pix",pix:"sinal",outro:"",card:"sinal"}; CUPOM=null; RESTF=null; cin=cout=null; loadAvail(); }
 function expired(){ if(curB)curB.pending=false; clearInterval(poll); clearInterval(timer);
  bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="${t("Fechar")}">×</button><h3>${t("O prazo do Pix acabou")}</h3><p class="bk-lead">${t("As datas foram liberadas. Se elas ainda estiverem livres, é só reservar de novo.")}</p><button class="btn bk-go" type="button" data-x><span>${t("Escolher as datas de novo")}</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></button></div>`; loadAvail(); }
 function late(j){ j.pending=false; clearInterval(poll); clearInterval(timer);
@@ -958,7 +975,7 @@ $("#mP").onclick=()=>{ vm--; if(vm<0){vm=11;vy--;} cal(); }; $("#mN").onclick=()
 $("#gM").onclick=()=>{ guests=Math.max(1,guests-1); qt(); }; $("#gPl").onclick=()=>{ guests=Math.min(R.hospedes,guests+1); qt(); };
 cal();
 async function loadAvail(){ try{ const r=await fetch(`${ADMIN}/api/public/${SLUG}/availability`,{cache:"no-store"}); if(!r.ok) throw 0; const j=await r.json(), k=j.rules||{};
- for(const f of ["semana","avulso","pacote","pacoteSab","regraFds","fdsSoSexDom","minNoites","feriadoPct","vespera","feriados","precosData","pacotesData","descontosNoites","limpeza","hospInclusos","hospExtra","hospedes","checkin","checkout","sinal","sinalPct","cartao","cartaoTaxaPct","cartaoParcelas"]) if(k[f]!==undefined&&k[f]!==null) R[f]=k[f];
+ for(const f of ["semana","avulso","pacote","pacoteSab","regraFds","fdsSoSexDom","minNoites","feriadoPct","vespera","feriados","precosData","pacotesData","descontosNoites","limpeza","hospInclusos","hospExtra","hospedes","checkin","checkout","sinal","sinalPct","soSinal","restanteFormas","docEstrangeiro","cartao","cartaoTaxaPct","cartaoParcelas"]) if(k[f]!==undefined&&k[f]!==null) R[f]=k[f];
  BUSY=new Set(j.busy||[]); if(j.today) today=j.today; ONLINE=true; PAYON=!!j.pix; guests=Math.min(guests,R.hospedes); if(cin&&cout&&!free(cin,cout)) cin=cout=null; cal(); }catch(e){ ONLINE=false; } }
 loadAvail(); setInterval(()=>{ if(!document.hidden&&!pd.classList.contains("on")&&!bk.classList.contains("on")) loadAvail(); },60000);
 
