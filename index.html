@@ -55,6 +55,47 @@ h2{font-size:clamp(34px,5.2vw,54px)}
 .leaf.in{opacity:var(--o,.14);filter:blur(var(--b,0px));transform:translateY(var(--py,0px)) rotate(var(--r1,0deg))}
 .leaf svg{width:100%;height:auto;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round}
 </style>
+<!-- Medição: Google Analytics 4 (G-7F15CTM80K) e Pixel do Meta (1735174968171067). Quem está na Europa só é medido depois de aceitar; nos outros países a medição começa sozinha e a pessoa pode recusar. -->
+<script>
+(function(){
+var GA="G-7F15CTM80K", PX="1735174968171067", K="mm_ck";
+var L=(location.pathname.match(/^\/(en|es|fr)\//)||[])[1]||"pt";
+var tz=""; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""; }catch(e){}
+var EU=/^(Europe|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(tz);
+var st=null; try{ st=localStorage.getItem(K); }catch(e){}
+window.dataLayer=window.dataLayer||[]; function gtag(){ dataLayer.push(arguments); } window.gtag=gtag;
+var on=false, Q=[];
+function load(){ if(on) return; on=true;
+ gtag("consent","default",{analytics_storage:"granted",ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted"});
+ var s=document.createElement("script"); s.async=true; s.src="https://www.googletagmanager.com/gtag/js?id="+GA; document.head.appendChild(s);
+ gtag("js",new Date()); gtag("config",GA,{site_lang:L});
+ !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+ fbq("init",PX); fbq("track","PageView");
+ Q.splice(0).forEach(function(a){ send(a[0],a[1]); }); }
+var FB={escolheu_datas:"ViewContent",begin_checkout:"InitiateCheckout",generate_lead:"Lead",add_payment_info:"AddPaymentInfo",purchase:"Purchase",contato:"Contact"};
+function send(n,p){ p=p||{}; try{ gtag("event",n,p); }catch(e){}
+ try{ var fp={}; if(p.value!=null){ fp.value=p.value; fp.currency=p.currency||"BRL"; } if(FB[n]) fbq("track",FB[n],fp); else fbq("trackCustom",n,fp); }catch(e){} }
+var last={};
+/* trk("evento",{...}): manda para o GA4 e para o Pixel; o mesmo evento com os mesmos dados só conta uma vez seguida */
+window.trk=function(n,p){ var k=JSON.stringify(p||{}); if(last[n]===k&&n!=="contato") return; last[n]=k; if(on) send(n,p); else if(st!=="no") Q.push([n,p]); };
+var TX={pt:["Usamos cookies para medir as visitas e melhorar o site.","Aceitar","Recusar"],en:["We use cookies to measure visits and improve the site.","Accept","Decline"],es:["Usamos cookies para medir las visitas y mejorar el sitio.","Aceptar","Rechazar"],fr:["Nous utilisons des cookies pour mesurer les visites et améliorer le site.","Accepter","Refuser"]}[L];
+function bar(){ var b=document.createElement("div"); b.id="ckb"; b.setAttribute("role","dialog"); b.setAttribute("aria-label","Cookies");
+ b.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:520px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:rgba(35,44,29,.96);color:#f1e7d3;font:14px/1.4 Figtree,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.3)";
+ var t=document.createElement("span"); t.textContent=TX[0]; t.style.flex="1 1 220px"; b.appendChild(t);
+ var w=document.createElement("span"); w.style.cssText="display:flex;gap:8px";
+ [[TX[2],"no","transparent"],[TX[1],"yes","#c98a4b"]].forEach(function(x){ var k=document.createElement("button"); k.type="button"; k.textContent=x[0]; k.style.cssText="cursor:pointer;border:1px solid #c98a4b;border-radius:999px;padding:7px 14px;font:inherit;color:#f1e7d3;background:"+x[2];
+  k.onclick=function(){ st=x[1]; try{ localStorage.setItem(K,st); }catch(e){} b.remove(); if(st==="yes") load(); else { Q=[]; if(on){ gtag("consent","update",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"}); try{ fbq("consent","revoke"); }catch(e){} } } }; w.appendChild(k); });
+ b.appendChild(w); document.body.appendChild(b); }
+if(st==="yes"||(!EU&&st!=="no")) load();
+document.addEventListener("DOMContentLoaded",function(){
+ if(!st) bar();
+ var r=document.getElementById("reserva");
+ if(r&&"IntersectionObserver" in window){ var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ trk("ver_reserva"); io.disconnect(); } },{threshold:.25}); io.observe(r); }
+ document.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest("a[href]"); if(!a) return; var h=a.getAttribute("href")||"";
+  if(/wa\.me|whatsapp/i.test(h)&&a.id!=="pdGo") trk("contato",{canal:"whatsapp"}); else if(/instagram\.com/i.test(h)) trk("contato",{canal:"instagram"}); },true);
+});
+})();
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -819,7 +860,7 @@ function qt(){ $("#qIn").textContent=cin?nice(cin):"—"; $("#qOut").textContent
  q.innerHTML=`<ul class="lines"><li><span>${nN(x.n)}</span><span>${brl(x.est)}</span></li>${x.desc?`<li class="off"><span>${t("Desconto de {p}%",{p:x.dpct})}</span><span>− ${brl(x.desc)}</span></li>`:""}${x.ext?`<li><span>${xg>1?t("{n} hóspedes extras",{n:xg}):t("1 hóspede extra")}</span><span>${brl(x.ext)}</span></li>`:""}${x.limp?`<li><span>${t("Taxa de limpeza")}</span><span>${brl(x.limp)}</span></li>`:""}<li class="tot"><span>${t("Total")}</span><span>${brl(x.total)}</span></li></ul>
  <details class="nights"><summary>${t("Ver o valor noite a noite")}</summary><ol>${x.L.map(l=>`<li><span>${nice(l.s)} · ${esc(t(l.tag))}</span><span>${brl(l.v)}</span></li>`).join("")}</ol></details>`;
  if(r){ hi.textContent=r; bb.dataset.ok=""; return; }
- Q=x; hi.textContent=PAYON?t("Datas livres. Garanta com o sinal de {s} no Pix ou no cartão.",{s:sinalLbl(x.total)}):ONLINE?t("Datas livres na agenda. Envie o pedido e a gente confirma pelo WhatsApp."):t("Envie o pedido e a gente confirma a disponibilidade pelo WhatsApp.");
+ Q=x; window.trk&&trk("escolheu_datas",{entrada:cin,saida:cout,noites:x.n,hospedes:guests,value:x.total,currency:"BRL"}); hi.textContent=PAYON?t("Datas livres. Garanta com o sinal de {s} no Pix ou no cartão.",{s:sinalLbl(x.total)}):ONLINE?t("Datas livres na agenda. Envie o pedido e a gente confirma pelo WhatsApp."):t("Envie o pedido e a gente confirma a disponibilidade pelo WhatsApp.");
  bb.dataset.ok="1"; }
 const toast=m=>{ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),3400); };
 /* pedido: nome e WhatsApp; vai para o painel (contato novo no funil) e abre a conversa já com os dados */
@@ -827,7 +868,7 @@ const pd=$("#pedido"), pf=$("#pdForm"); let telMask=v=>{const d=v.replace(/\D/g,
 const waMsg=()=>{ const nm=$("#pdNome").value.trim(); return wa(t("Quero reservar.\nEntrada: {a}\nSaída: {b}\nNoites: {n}\nHóspedes: {g}\nValor no site: {v}",{a:`${nice(cin)} (${br(cin)})`,b:`${nice(cout)} (${br(cout)})`,n:Q.n,g:guests,v:brl(Q.total)})+(nm?"\n"+t("Nome: {n}",{n:nm}):"")); };
 const openPd=()=>{ $("#pdRes").innerHTML=`<b>${t("{a} a {b}",{a:nice(cin),b:nice(cout)})}</b><span>${nN(Q.n)} · ${nH(guests)} · ${brl(Q.total)}</span>`; $("#pdErr").textContent=""; pd.classList.add("on"); document.documentElement.style.overflow="hidden"; setTimeout(()=>$("#pdNome").focus(),60); };
 const closePd=()=>{ pd.classList.remove("on"); document.documentElement.style.overflow=""; };
-$("#bookBtn").addEventListener("click",e=>{ e.preventDefault(); if(curB&&curB.pending&&Date.now()<curB.expires_at){ bk.classList.add("on"); document.documentElement.style.overflow="hidden"; return; } if(!e.currentTarget.dataset.ok){ toast(cin&&cout?$("#hint").textContent:t("Escolha primeiro as datas de entrada e saída no calendário.")); $("#days").querySelector("button:not(:disabled)")?.focus(); return; } if(PAYON) openData(); else openPd(); });
+$("#bookBtn").addEventListener("click",e=>{ e.preventDefault(); if(curB&&curB.pending&&Date.now()<curB.expires_at){ bk.classList.add("on"); document.documentElement.style.overflow="hidden"; return; } if(!e.currentTarget.dataset.ok){ toast(cin&&cout?$("#hint").textContent:t("Escolha primeiro as datas de entrada e saída no calendário.")); $("#days").querySelector("button:not(:disabled)")?.focus(); return; } window.trk&&trk("begin_checkout",{entrada:cin,saida:cout,noites:Q.n,value:Q.total,currency:"BRL",modo:PAYON?"site":"whatsapp"}); if(PAYON) openData(); else openPd(); });
 pd.addEventListener("click",e=>{ if(e.target===pd||e.target.closest("[data-x]")) closePd(); });
 addEventListener("keydown",e=>{ if(e.key==="Escape"&&pd.classList.contains("on")) closePd(); });
 $("#pdTel").addEventListener("input",e=>e.target.value=telMask(e.target.value));
@@ -835,7 +876,7 @@ $("#pdTel").addEventListener("input",e=>e.target.value=telMask(e.target.value));
 if(LANG!=="pt"){ telMask=v=>v.replace(/[^\d+ ()-]/g,"").slice(0,20); $("#pdTel").placeholder="+55 21 9…"; }
 $("#pdGo").addEventListener("click",e=>{ const nome=$("#pdNome").value.trim(), tel=$("#pdTel").value.replace(/\D/g,"");
  if(nome.length<2||tel.length<10){ e.preventDefault(); $("#pdErr").textContent=t("Preencha seu nome e o WhatsApp com DDD."); return; }
- e.currentTarget.href=waMsg();
+ e.currentTarget.href=waMsg(); window.trk&&trk("generate_lead",{entrada:cin,saida:cout,value:Q.total,currency:"BRL",canal:"whatsapp"});
  try{ fetch(`${ADMIN}/api/public/${SLUG}/pedido`,{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({nome,whatsapp:tel,hospedes:guests,check_in:cin,check_out:cout})}).catch(()=>{}); }catch(err){}
  setTimeout(()=>{ closePd(); toast(t("Pedido enviado. Continue a conversa no WhatsApp para confirmar.")); },400); });
 
@@ -967,7 +1008,7 @@ function openData(){ const q=quote(cin,cout); const sn=()=>sinalLbl(totalAll(q))
 function poller(j){ clearInterval(poll); poll=setInterval(async()=>{ try{ const r=await fetch(`${ADMIN}/api/public/status/${j.id}?t=${encodeURIComponent(j.token)}`,{cache:"no-store"}); const s=await r.json();
  if(s.status==="confirmada") done(j); else if(s.status==="expirada") expired(); else if(s.status==="devolver") late(j); }catch(e){} },4000); }
 function startTimer(j){ clearInterval(timer); const tick=()=>{ const ms=j.expires_at-Date.now(); if(ms<=0){ clearInterval(timer); return; } const m=Math.floor(ms/60000), s=Math.floor(ms%60000/1000); const t=$("#bkT"); if(t) t.textContent=`${pad(m)}:${pad(s)}`; }; tick(); timer=setInterval(tick,1000); }
-function showCard(j){ j.pending=true;
+function showCard(j){ j.pending=true; window.trk&&trk("add_payment_info",{payment_type:"cartao",value:Number(j.cartao)||0,currency:"BRL"});
  bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="${t("Fechar")}">×</button><p class="bk-k">${t("Reserva {id}",{id:esc(j.id)})}</p><h3>${t("Pague no cartão de crédito")}</h3>
  <p class="bk-lead">${j.restante>0?t("Sinal: <b>{v}</b> (o restante, {r}, até o check-in),",{v:brl2(j.cartao),r:brl2(j.restante)}):t("Valor: <b>{v}</b>",{v:brl2(j.cartao)})} ${t("à vista ou em até {n}x. O pagamento abre na página segura do Mercado Pago; quando for aprovado, a reserva se confirma sozinha nesta tela.",{n:R.cartaoParcelas||10})}</p>
  <a class="btn bk-go" href="${esc(j.card_url)}" target="_blank" rel="noopener"><span>${t("Abrir o pagamento")}</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
@@ -978,7 +1019,7 @@ function showCard(j){ j.pending=true;
  const cp=bk.querySelector(".bk-copy"); cp.onclick=()=>{ (navigator.clipboard?navigator.clipboard.writeText(j.card_url):Promise.reject()).then(()=>{cp.textContent=t("Link copiado ✓");},()=>{cp.textContent=j.card_url;}); };
  startTimer(j); poller(j); }
 (()=>{ try{ const qs=new URLSearchParams(location.search); if(!qs.has("pagamento")) return; const j=JSON.parse(localStorage.getItem("mm_cur")||"null"); if(!j||!j.id||Date.now()>j.expires_at+3*3600e3) return; curB=j; history.replaceState(null,"",location.pathname+"#reserva"); showCard(j); }catch(e){} })();
-function showPix(j){ j.pending=true;
+function showPix(j){ j.pending=true; window.trk&&trk("add_payment_info",{payment_type:"pix",value:Number(j.sinal)||0,currency:"BRL"});
  bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="${t("Fechar")}">×</button><p class="bk-k">${t("Reserva {id}",{id:esc(j.id)})}</p><h3>${j.restante>0?t("Pague o sinal no Pix"):t("Pague no Pix")}</h3>
  <p class="bk-lead">${t("Valor: <b>{v}</b>. Assim que o Pix entrar, a reserva se confirma sozinha nesta tela.",{v:brl2(j.sinal)})}</p>
  ${j.qr_code_base64?`<img class="bk-qr" alt="${t("QR Code do Pix")}" src="data:image/png;base64,${j.qr_code_base64}">`:''}
@@ -990,7 +1031,7 @@ function showPix(j){ j.pending=true;
  const ta=bk.querySelector("textarea"), cp=bk.querySelector(".bk-copy");
  cp.onclick=()=>{ (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>{cp.textContent=t("Código copiado ✓");},()=>{ta.select();try{document.execCommand("copy");}catch(e){}cp.textContent=t("Código copiado ✓");}); };
  startTimer(j); poller(j); }
-function done(j){ j.pending=false; clearInterval(poll); clearInterval(timer);
+function done(j){ j.pending=false; window.trk&&trk("purchase",{transaction_id:j.id,value:Number(j.total)||((Number(j.sinal)||Number(j.cartao)||0)+(Number(j.restante)||0)),currency:"BRL",payment_type:j.pagamento||"pix"}); clearInterval(poll); clearInterval(timer);
  const msg=t("Fiz a reserva pelo site.\nCódigo: {id}\nEntrada: {a}\nSaída: {b}",{id:j.id,a:br(j.ci),b:br(j.co)})+"\n"+(j.pagamento==="cartao"?t("Pagamento no cartão aprovado."):j.restante>0?t("Sinal pago no Pix."):t("Pagamento total no Pix."))+(j.cupom?"\n"+t("Cupom: {c}",{c:j.cupom}):"")+"\n"+t("Contrato assinado: {u}",{u:j.contract_url});
  bk.innerHTML=`<div class="bk-box bk-done"><button class="bk-x" data-x aria-label="${t("Fechar")}">×</button><div class="bk-check">✓</div><p class="bk-k">${t("Reserva {id} · pagamento recebido",{id:esc(j.id)})}</p><h3>${t("Reserva confirmada!")}</h3>
  <p class="bk-lead">${t("{a} a {b} estão reservados para você. O contrato foi assinado eletronicamente; guarde a sua cópia.",{a:nice(j.ci),b:nice(j.co)})}</p>
