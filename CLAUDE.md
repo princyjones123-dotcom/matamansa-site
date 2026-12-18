@@ -15,3 +15,8 @@ Site da casa Mata Mansa (Itacaré/BA), cliente da Facilite. Página única `inde
 - Imagens e vídeos com caminho absoluto (`/img/...`, `/video/...`), para servirem às páginas dos idiomas.
 - O contrato e as mensagens de erro do painel continuam em português. CPF é obrigatório na reserva pelo site; quem não tem é orientado a reservar pelo WhatsApp.
 - Não citar Airbnb, piscina nem churrasqueira em nenhum idioma.
+
+## Medição (desde 17/12/2026)
+- Google Analytics 4: propriedade "Mata Mansa - site", ID G-7F15CTM80K (conta do GA "Nature House", login authuser=1 do Princy). Pixel do Meta: conjunto de dados "Mata Mansa - site", ID 1735174968171067 (portfólio Casa do Cassiano).
+- O script fica no fim do `<head>` do `index.html` (o build copia para os idiomas). Na Europa (fuso Europe/*) só mede depois de "Aceitar"; nos outros lugares mede sozinho e a pessoa pode recusar (aviso de cookies no rodapé, guardado em localStorage `mm_ck`).
+- Eventos pelo `trk("nome",{...})` (vai para o GA4 e para o Pixel): ver_reserva, escolheu_datas (ViewContent), begin_checkout (InitiateCheckout), generate_lead (Lead), add_payment_info (AddPaymentInfo), purchase (Purchase), contato (Contact). Não renomear: o relatório diário do site lê esses nomes.
