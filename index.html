@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Site de uma casa de temporada dentro da mata em Itacaré, Bahia, com varanda, redes e reserva direta. A pessoa vê fotos e vídeos da casa, confere comodidades e regras, escolhe as datas num calendário com o valor noite a noite e fala pelo WhatsApp. Visual em verde militar, madeira e areia, com transições de persiana e luz de treliça.">
 <meta name="description" content="Casa dentro da mata em Itacaré (BA), para até 5 hóspedes, com varanda, redes, ar-condicionado, cozinha completa e Wi-Fi. Reserve direto.">
 <meta name="theme-color" content="#232c1d">
+<link rel="canonical" href="https://matamansa.com.br/"><link rel="alternate" hreflang="pt-BR" href="https://matamansa.com.br/"><link rel="alternate" hreflang="en" href="https://matamansa.com.br/en/"><link rel="alternate" hreflang="es" href="https://matamansa.com.br/es/"><link rel="alternate" hreflang="fr" href="https://matamansa.com.br/fr/"><link rel="alternate" hreflang="x-default" href="https://matamansa.com.br/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23232c1d'/%3E%3Cpath d='M32 10c10 10 14 20 14 28a14 14 0 0 1-28 0c0-8 4-18 14-28z' fill='none' stroke='%23d9b07c' stroke-width='3'/%3E%3Cpath d='M32 18v34' stroke='%23d9b07c' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -89,19 +90,29 @@ h2{font-size:clamp(34px,5.2vw,54px)}
 .menu ul{list-style:none;margin:34px 0 auto;display:grid;gap:2px}
 .menu li a{display:block;padding:8px 0;font-family:var(--serif);font-size:34px;color:rgba(241,231,211,.8)}
 .menu .btn{justify-content:space-between}
+.lng{display:flex;gap:2px;align-items:center;font:600 12.5px var(--sans);letter-spacing:.04em}
+.lng a{padding:6px 7px;border-radius:999px;color:rgba(241,231,211,.62)}
+.lng a:hover{color:var(--creme)}
+.lng a[aria-current]{color:var(--creme);background:rgba(241,231,211,.12)}
+.top.solid .lng a{color:rgba(31,38,26,.6)}.top.solid .lng a[aria-current]{color:var(--tinta);background:rgba(123,79,43,.12)}
+.top .lng{display:none}@media(min-width:960px){.top .lng{display:flex;margin-left:-6px}}
+.menu .lng{justify-content:center;gap:6px;margin:4px 0 18px;font-size:14px}.menu .lng a{padding:8px 12px;border:1px solid rgba(241,231,211,.18)}
+.foot .lng{justify-content:center;margin:0 0 16px}
 </style>
 <header class="top" id="top">
  <div class="wrap">
-  <a class="brand" href="#inicio" aria-label="Mata Mansa, voltar ao início"><img src="img/logo-nome.webp" alt="Mata Mansa" width="529" height="268"></a>
+  <a class="brand" href="#inicio" aria-label="Mata Mansa, voltar ao início"><img src="/img/logo-nome.webp" alt="Mata Mansa" width="529" height="268"></a>
   <nav aria-label="Seções"><a href="#casa">A casa</a><a href="#ambientes">Ambientes</a><a href="#para-quem">Para quem</a><a href="#itacare">Itacaré</a><a href="#perguntas">Dúvidas</a></nav>
+  <div class="lng" role="navigation" aria-label="Idioma"><a href="/" hreflang="pt-BR" lang="pt-BR" data-l="pt">PT</a><a href="/en/" hreflang="en" lang="en" data-l="en">EN</a><a href="/es/" hreflang="es" lang="es" data-l="es">ES</a><a href="/fr/" hreflang="fr" lang="fr" data-l="fr">FR</a></div>
   <a class="btn" href="#reserva"><span>Reservar</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
   <button class="burger" id="openMenu" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><span></span></button>
  </div>
  <i class="vine" id="vine" aria-hidden="true"></i>
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
- <div class="row"><img src="img/logo-nome.webp" alt="" width="529" height="268"><button class="x" id="closeMenu" aria-label="Fechar menu">×</button></div>
+ <div class="row"><img src="/img/logo-nome.webp" alt="" width="529" height="268"><button class="x" id="closeMenu" aria-label="Fechar menu">×</button></div>
  <ul><li><a href="#inicio">Início</a></li><li><a href="#casa">A casa</a></li><li><a href="#comodidades">Comodidades</a></li><li><a href="#ambientes">Ambientes</a></li><li><a href="#para-quem">Para quem</a></li><li><a href="#itacare">Itacaré</a></li><li><a href="#reserva">Reserva</a></li><li><a href="#perguntas">Dúvidas</a></li></ul>
+ <div class="lng" role="navigation" aria-label="Idioma"><a href="/" hreflang="pt-BR" lang="pt-BR" data-l="pt">PT</a><a href="/en/" hreflang="en" lang="en" data-l="en">EN</a><a href="/es/" hreflang="es" lang="es" data-l="es">ES</a><a href="/fr/" hreflang="fr" lang="fr" data-l="fr">FR</a></div>
  <a class="btn" href="#reserva"><span>Reservar agora</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
 </div>
 
@@ -148,7 +159,7 @@ h2{font-size:clamp(34px,5.2vw,54px)}
  <div class="trel" id="htrel" aria-hidden="true"></div>
  <div class="hcenter">
   <div>
-   <img class="hlogo" src="img/logo.webp" alt="Mata Mansa · Hospedagem e experiências guiadas · Itacaré, BA" width="529" height="342">
+   <img class="hlogo" src="/img/logo.webp" alt="Mata Mansa · Hospedagem e experiências guiadas · Itacaré, BA" width="529" height="342">
    <p class="htag">Uma casa dentro da mata, em Itacaré</p>
   </div>
  </div>
@@ -203,9 +214,9 @@ h2{font-size:clamp(34px,5.2vw,54px)}
    </div>
   </div>
   <div class="pics">
-   <figure class="t rv" data-par="-.06"><img src="img/varanda-redes-trelica-m.webp" alt="Varanda com redes e treliça de madeira, com a luz da mata passando" loading="lazy" style="object-position:50% 40%"><figcaption>Varanda</figcaption></figure>
-   <figure class="a rv" style="--rd:.12s" data-par=".05"><img src="img/varanda-espreguicadeira-mata-m.webp" alt="Espreguiçadeira na varanda de madeira, de frente para a mata" loading="lazy"><figcaption>Vista da mata</figcaption></figure>
-   <figure class="b rv" style="--rd:.22s" data-par=".08"><img src="img/sala-rede-m.webp" alt="Sala integrada com rede, sofá e cozinha" loading="lazy" style="object-position:40% 50%"><figcaption>Sala</figcaption></figure>
+   <figure class="t rv" data-par="-.06"><img src="/img/varanda-redes-trelica-m.webp" alt="Varanda com redes e treliça de madeira, com a luz da mata passando" loading="lazy" style="object-position:50% 40%"><figcaption>Varanda</figcaption></figure>
+   <figure class="a rv" style="--rd:.12s" data-par=".05"><img src="/img/varanda-espreguicadeira-mata-m.webp" alt="Espreguiçadeira na varanda de madeira, de frente para a mata" loading="lazy"><figcaption>Vista da mata</figcaption></figure>
+   <figure class="b rv" style="--rd:.22s" data-par=".08"><img src="/img/sala-rede-m.webp" alt="Sala integrada com rede, sofá e cozinha" loading="lazy" style="object-position:40% 50%"><figcaption>Sala</figcaption></figure>
   </div>
  </div>
  <div class="rede" aria-hidden="true"><svg viewBox="0 0 560 120" id="redeSvg">
@@ -367,7 +378,7 @@ h2{font-size:clamp(34px,5.2vw,54px)}
    </div>
    <div class="go rv"><a class="btn-line" href="https://maps.app.goo.gl/5HaxovXgkJsKLFT16" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>Ver no Google Maps</a></div>
   </div>
-  <div class="frame rv" style="--rd:.15s"><img src="img/varanda-quarto-mata-m.webp" alt="Varanda do quarto com cadeira de praia e a mata em volta" loading="lazy" data-par=".04"><span class="tag">O som da mata, da varanda</span></div>
+  <div class="frame rv" style="--rd:.15s"><img src="/img/varanda-quarto-mata-m.webp" alt="Varanda do quarto com cadeira de praia e a mata em volta" loading="lazy" data-par=".04"><span class="tag">O som da mata, da varanda</span></div>
  </div>
 </section>
 
@@ -562,8 +573,9 @@ details.nights li{display:flex;justify-content:space-between;padding:4px 0;color
 </style>
 <footer class="foot">
  <div class="wrap">
-  <img src="img/logo.webp" alt="Mata Mansa · Hospedagem e experiências guiadas · Itacaré, BA" width="529" height="342" loading="lazy">
+  <img src="/img/logo.webp" alt="Mata Mansa · Hospedagem e experiências guiadas · Itacaré, BA" width="529" height="342" loading="lazy">
   <div class="soc"><a class="btn-line" href="https://www.instagram.com/matamansa.itacare/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg>@matamansa.itacare</a><a class="btn-line wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:var(--mel-hi);stroke:none"><use href="#i-wa"/></svg>WhatsApp (21) 98927-8765</a></div>
+  <div class="lng" role="navigation" aria-label="Idioma"><a href="/" hreflang="pt-BR" lang="pt-BR" data-l="pt">PT</a><a href="/en/" hreflang="en" lang="en" data-l="en">EN</a><a href="/es/" hreflang="es" lang="es" data-l="es">ES</a><a href="/fr/" hreflang="fr" lang="fr" data-l="fr">FR</a></div>
   <p>Rua Edgar Reis · Itacaré, BA · © 2026 Mata Mansa</p>
   <p class="by">Site e gestão por Facilite</p>
  </div>
@@ -585,8 +597,24 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* ---- Idioma: cada versão tem o seu endereço (/, /en/, /es/, /fr/); a página gerada define MM_LANG ---- */
+const LANGS=["pt","en","es","fr"], LANG=LANGS.includes(window.MM_LANG)?window.MM_LANG:"pt";
+const TT=LANG==="pt"?{}:((window.MM_I18N||{})[LANG]||{}), LOC={pt:"pt-BR",en:"en-US",es:"es-ES",fr:"fr-FR"}[LANG];
+/* t("texto em português com {var}", {var:valor}): devolve a tradução do idioma escolhido, ou o próprio português */
+const t=(k,v)=>{ let r=typeof TT[k]==="string"?TT[k]:k; if(v) r=r.replace(/\{(\w+)\}/g,(m,x)=>v[x]!==undefined?v[x]:m); return r; };
+document.documentElement.lang=LOC;
+if(LANG!=="pt"){
+ if(TT.__title) document.title=TT.__title; const md=document.querySelector('meta[name="description"]'); if(md&&TT.__desc) md.content=TT.__desc;
+ const norm=x=>x.replace(/\s+/g," ").trim();
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ for(let n;(n=w.nextNode());){ const k=norm(n.nodeValue); if(k&&typeof TT[k]==="string"){ const m=n.nodeValue.match(/^\s*/)[0], z=n.nodeValue.match(/\s*$/)[0]; n.nodeValue=m+TT[k]+z; } }
+ document.querySelectorAll("[aria-label],[alt],[placeholder],[title]").forEach(el=>["aria-label","alt","placeholder","title"].forEach(a=>{ const v=el.getAttribute(a); if(v&&typeof TT[norm(v)]==="string") el.setAttribute(a,TT[norm(v)]); }));
+}
+document.querySelectorAll(".lng a").forEach(a=>{ if(a.dataset.l===LANG) a.setAttribute("aria-current","true"); });
+
 /* ---- WhatsApp: toda conversa começa com a frase que o robô da Mata Mansa reconhece ---- */
-const WA_NUM="5521989278765", WA_HELLO="Olá! Quero saber sobre a Mata Mansa";
+/* a frase de abertura, no idioma da página (o filtro do robô reconhece as quatro) */
+const WA_NUM="5521989278765", WA_HELLO={pt:"Olá! Quero saber sobre a Mata Mansa",en:"Hi! I'd like to know about Mata Mansa",es:"¡Hola! Quiero saber sobre Mata Mansa",fr:"Bonjour ! Je voudrais en savoir plus sur Mata Mansa"}[LANG];
 const wa=(extra="")=>`https://wa.me/${WA_NUM}?text=${encodeURIComponent(WA_HELLO+(extra?"\n"+extra:""))}`;
 $$(".wa").forEach(a=>a.href=wa());
 
@@ -608,8 +636,9 @@ const SL=[
  {i:"quarto-luz",cap:"Quarto com varanda",kx:"2%",ky:"0"},
  {i:"sala-rede",cap:"Sala integrada, com rede",kx:"-1%",ky:"1%"},
  {i:"varanda-espreguicadeira-mata",cap:"Espreguiçadeira na varanda",kx:"-2%",ky:"1%"}];
+SL.forEach(x=>x.cap=t(x.cap));
 const box=$("#slides"), segs=$("#segs"), cap=$("#cap"), hero=$("#inicio");
-box.innerHTML=SL.map((s,k)=>`<div class="slide" data-k="${k}" style="--kx:${s.kx||0};--ky:${s.ky||0}">${s.v?`<video muted playsinline preload="${k?"none":"auto"}" poster="video/${s.v}.webp" src="video/${s.v}.mp4"></video>`:`<picture><source media="(max-width:700px)" srcset="img/${s.i}-m.webp"><img src="img/${s.i}.webp" alt="${esc(s.cap)}" ${k?'loading="lazy"':""}></picture>`}</div>`).join("");
+box.innerHTML=SL.map((s,k)=>`<div class="slide" data-k="${k}" style="--kx:${s.kx||0};--ky:${s.ky||0}">${s.v?`<video muted playsinline preload="${k?"none":"auto"}" poster="/video/${s.v}.webp" src="/video/${s.v}.mp4"></video>`:`<picture><source media="(max-width:700px)" srcset="/img/${s.i}-m.webp"><img src="/img/${s.i}.webp" alt="${esc(s.cap)}" ${k?'loading="lazy"':""}></picture>`}</div>`).join("");
 segs.innerHTML=SL.map((s,k)=>`<button type="button" role="tab" aria-label="${esc(s.cap)}"><i></i></button>`).join("");
 const slides=$$(".slide"), sb=[...segs.children]; let cur=-1, tm=null;
 function show(k){ if(k===cur) return; const prev=cur; cur=(k+SL.length)%SL.length;
@@ -635,7 +664,7 @@ const AM=[
  ["Pet friendly","pets de pequeno porte",'<g class="pw"><circle cx="7" cy="9" r="1.6"/><circle cx="10.5" cy="6.5" r="1.6"/><circle cx="14" cy="6.5" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M8 16c0-2.8 1.8-5 4-5s4 2.2 4 5c0 1.7-1.6 2.5-4 2.5S8 17.7 8 16z"/></g>'],
  ["Roupa de cama e banho","é só trazer a mala",'<path d="M4 9l4-4h8l4 4-3 2v8H7v-8z"/><path class="fl" d="M10 5c0 1.2.9 2 2 2s2-.8 2-2"/>'],
  ["Praia e natureza","praia, rio ou cachoeira por perto",'<path d="M3 16c2 0 2-1.5 4.5-1.5S10 16 12 16s2-1.5 4.5-1.5S19 16 21 16" class="wv"/><path d="M3 20c2 0 2-1.5 4.5-1.5S10 20 12 20s2-1.5 4.5-1.5S19 20 21 20" class="wv" style="animation-delay:.4s"/><circle cx="16.5" cy="7" r="2.6"/><path d="M16.5 2.4v1M20.8 7h1M12.2 7h1M19.5 4l.7-.7M13.5 4l-.7-.7"/>']];
-$("#amen").innerHTML=AM.map(([n,s,ic],i)=>`<li class="rv" style="--rd:${(i%4*.07).toFixed(2)}s"><span class="c"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></span><b>${n}<small>${s}</small></b></li>`).join("");
+$("#amen").innerHTML=AM.map(([n,s,ic],i)=>`<li class="rv" style="--rd:${(i%4*.07).toFixed(2)}s"><span class="c"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></span><b>${t(n)}<small>${t(s)}</small></b></li>`).join("");
 
 /* ---- Ambientes ---- */
 const RO=[
@@ -644,16 +673,17 @@ const RO=[
  {n:"Cozinha",s:"Completa, com mesa de jantar",f:["cozinha","cozinha-bancada","cozinha-mesa-madeira","mesa-jantar","mesa-jantar-varanda","sala-cozinha-geral"],p:"60% 50%"},
  {n:"Quarto",s:"Cama de casal, ar-condicionado e varanda",f:["quarto-luz","quarto-varanda","quarto-armario","quarto-mesa-trabalho"],p:"45% 60%"},
  {n:"Banheiro",s:"Box de vidro e ducha",f:["banheiro-quarto","banheiro"],p:"50% 50%"}];
+RO.forEach(x=>{x.n=t(x.n);x.s=t(x.s);});
 const PN=$("#panels");
-PN.innerHTML=RO.map((r,i)=>`<button class="panel rv${i===0?" open":""}" style="--rd:${(i*.07).toFixed(2)}s" data-i="${i}" aria-label="Ver fotos: ${r.n}"><img src="img/${r.f[0]}-m.webp" alt="" loading="lazy" style="object-position:${r.p}"><span class="nm"><b>${r.n}</b><small>${r.s}</small><span class="n">${r.f.length} fotos</span></span></button>`).join("");
+PN.innerHTML=RO.map((r,i)=>`<button class="panel rv${i===0?" open":""}" style="--rd:${(i*.07).toFixed(2)}s" data-i="${i}" aria-label="${esc(t("Ver fotos: {n}",{n:r.n}))}"><img src="/img/${r.f[0]}-m.webp" alt="" loading="lazy" style="object-position:${r.p}"><span class="nm"><b>${r.n}</b><small>${r.s}</small><span class="n">${t("{n} fotos",{n:r.f.length})}</span></span></button>`).join("");
 $("#dotsA").innerHTML=RO.map(()=>"<i></i>").join("");
 const dA=[...$("#dotsA").children]; dA[0].classList.add("on");
 PN.addEventListener("scroll",()=>{ const c=PN.scrollLeft+PN.clientWidth/2; let b=0,bd=1e9; [...PN.children].forEach((p,i)=>{const d=Math.abs(p.offsetLeft+p.offsetWidth/2-c); if(d<bd){bd=d;b=i;}}); dA.forEach((d,i)=>d.classList.toggle("on",i===b)); },{passive:true});
 PN.addEventListener("mouseover",e=>{ const p=e.target.closest(".panel"); if(!p) return; [...PN.children].forEach(x=>x.classList.toggle("open",x===p)); });
 const gal=$("#gal"), gT=$("#gTrack"); let gr=null;
-function openGal(i){ gr=RO[i]; $("#gName").textContent=gr.n; gT.innerHTML=gr.f.map((f,k)=>`<figure><img src="img/${f}.webp" alt="${esc(gr.n)}, foto ${k+1}" loading="lazy"></figure>`).join("");
+function openGal(i){ gr=RO[i]; $("#gName").textContent=gr.n; gT.innerHTML=gr.f.map((f,k)=>`<figure><img src="/img/${f}.webp" alt="${esc(t("{n}, foto {k}",{n:gr.n,k:k+1}))}" loading="lazy"></figure>`).join("");
  gal.classList.add("on"); document.documentElement.style.overflow="hidden"; gT.scrollLeft=0; gCount(); $("#gX").focus(); }
-function gCount(){ const k=Math.round(gT.scrollLeft/gT.clientWidth); $("#gCount").textContent=`${k+1} de ${gr.f.length}`; }
+function gCount(){ const k=Math.round(gT.scrollLeft/gT.clientWidth); $("#gCount").textContent=t("{a} de {b}",{a:k+1,b:gr.f.length}); }
 const gGo=d=>gT.scrollTo({left:(Math.round(gT.scrollLeft/gT.clientWidth)+d)*gT.clientWidth,behavior:"smooth"});
 const closeGal=()=>{gal.classList.remove("on");document.documentElement.style.overflow="";};
 PN.addEventListener("click",e=>{ const p=e.target.closest(".panel"); if(p) openGal(+p.dataset.i); });
@@ -667,7 +697,7 @@ const QU=[
  ["Famílias","Até 5 hóspedes, com cama de casal, colchão extra e sofá.","sala-integrada"],
  ["Trabalho remoto","Wi-Fi, mesa de trabalho e ar-condicionado no quarto.","quarto-mesa-trabalho"],
  ["Ensaios fotográficos","Treliças, madeira e luz natural. Combine a locação com a gente.","varanda-redes-trelica"]];
-$("#cards").innerHTML=QU.map(([t,p,f],i)=>`<article class="card rv" style="--rd:${(i*.08).toFixed(2)}s"><div class="ph"><img src="img/${f}-m.webp" alt="" loading="lazy"></div><div><b>${t}</b><p>${p}</p>${i===3?`<a href="${wa("Quero combinar a casa para um ensaio fotográfico.")}" target="_blank" rel="noopener">Combinar ensaio<svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>`:""}</div></article>`).join("");
+$("#cards").innerHTML=QU.map(([ti,p,f],i)=>`<article class="card rv" style="--rd:${(i*.08).toFixed(2)}s"><div class="ph"><img src="/img/${f}-m.webp" alt="" loading="lazy"></div><div><b>${t(ti)}</b><p>${t(p)}</p>${i===3?`<a href="${wa(t("Quero combinar a casa para um ensaio fotográfico."))}" target="_blank" rel="noopener">${t("Combinar ensaio")}<svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>`:""}</div></article>`).join("");
 
 /* ---- Perguntas frequentes ---- */
 const FQ=[
@@ -681,21 +711,23 @@ const FQ=[
  ["Tem roupa de cama e toalhas?","Sim, roupa de cama e banho estão incluídas."],
  ["Tem taxa de limpeza ou desconto para estadias longas?","A taxa de limpeza é de R$ 100 por estadia. Estadias de 7 noites ou mais têm 10% de desconto, e de 28 noites ou mais, 20%."],
  ["Tem alguma regra da casa?","O silêncio da vizinhança é prioridade: pedimos volume baixo a partir das 22h."],
- ["Como faço a reserva?","Escolha as datas aqui no site para ver o valor de cada noite e toque em Reservar agora. A gente confirma a disponibilidade e envia como pagar pelo WhatsApp."]];
-$("#faqs").innerHTML=FQ.map(([q,a])=>`<details class="rv"><summary>${q}</summary><p>${a}</p></details>`).join("");
+ ["Como faço a reserva?","Escolha as datas aqui no site para ver o valor de cada noite e toque em Reservar agora. Você preenche seus dados, assina o contrato e paga o sinal no Pix ou no cartão; a reserva se confirma assim que o pagamento entra."]];
+$("#faqs").innerHTML=FQ.map(([q,a])=>`<details class="rv"><summary>${t(q)}</summary><p>${t(a)}</p></details>`).join("");
 $$("#faqs details").forEach(d=>d.addEventListener("toggle",()=>{ if(d.open) $$("#faqs details").forEach(o=>o!==d&&(o.open=false)); }));
 
 /* ---- Reserva: valores e regras vêm do painel da Facilite (imóvel mata-mansa); sem conexão, usa a mesma tabela do briefing ---- */
 const ADMIN="https://painel.facilitetemporada.com.br", SLUG="mata-mansa";
-const MO=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"], WD=["dom","seg","ter","qua","qui","sex","sáb"];
+const MO=TT.__MO||["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"], WD=TT.__WD||["dom","seg","ter","qua","qui","sex","sáb"];
 const pad=n=>String(n).padStart(2,"0"), isoL=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const D=s=>new Date(s+"T00:00:00Z"), iso=d=>d.toISOString().slice(0,10), add=(s,n)=>iso(new Date(D(s).getTime()+n*864e5));
 const nice=s=>{const d=D(s);return `${WD[d.getUTCDay()]}, ${d.getUTCDate()} ${MO[d.getUTCMonth()].slice(0,3).toLowerCase()}`;};
-const br=s=>D(s).toLocaleDateString("pt-BR",{timeZone:"UTC"});
+const br=s=>LANG==="pt"?D(s).toLocaleDateString("pt-BR",{timeZone:"UTC"}):D(s).toLocaleDateString(LOC,{timeZone:"UTC",day:"numeric",month:"short",year:"numeric"});
+
 const brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
 const sinalOf=all=>Math.min(all, +R.sinalPct>0?Math.round(all*R.sinalPct/100):R.sinal), sinalLbl=all=>(+R.sinalPct>0?`${R.sinalPct}% (${brl(sinalOf(all))})`:brl(sinalOf(all))), retPct=()=>Math.max(20,+R.sinalPct||0);
 let today=isoL(new Date()), vy=D(today).getUTCFullYear(), vm=D(today).getUTCMonth(), cin=null, cout=null, guests=2, BUSY=new Set(), ONLINE=false;
 const wdOf=s=>D(s).getUTCDay();
+const nN=n=>n>1?t("{n} noites",{n}):t("1 noite"), nH=n=>n>1?t("{n} hóspedes",{n}):t("1 hóspede");
 /* tabela inicial (igual à configurada no painel): R$ 350 na semana, R$ 450 sexta e sábado, pacotes de Réveillon e Carnaval, preços por data */
 const R=(()=>{ const feriados={"2026-12-25":"Natal","2027-01-01":"Ano-novo","2027-03-26":"Sexta-feira Santa","2027-04-21":"Tiradentes","2027-05-01":"Dia do Trabalho","2027-05-27":"Corpus Christi","2027-07-02":"Independência da Bahia","2027-09-07":"Independência","2027-10-12":"Nossa Senhora Aparecida","2027-11-02":"Finados","2027-11-15":"Proclamação da República","2027-11-20":"Consciência Negra","2027-12-25":"Natal","2028-01-01":"Ano-novo"};
  const pacotesData=[{nome:"Réveillon",de:"2026-12-29",ate:"2027-01-02",total:6500,fechado:true},{nome:"Carnaval",de:"2027-02-05",ate:"2027-02-10",total:5000,fechado:true}];
@@ -724,58 +756,61 @@ function quote(a,b){ const inS=x=>x>=a&&x<b, L=[];
  const ext=Math.max(0,guests-(R.hospInclusos||99))*(R.hospExtra||0)*n, limp=R.limpeza||0;
  return {L,n,est,desc,dpct:desc?dl.pct:0,ext,limp,total:est-desc+ext+limp}; }
 function rule(a,b){ const inS=x=>x>=a&&x<b, n=(D(b)-D(a))/864e5;
- for(const p of R.pacotesData||[]){ if(p.fechado&&a<p.ate&&b>p.de&&!(a<=p.de&&b>=p.ate)) return `${p.nome}: a reserva é do pacote completo, entrada em ${br(p.de)} e saída em ${br(p.ate)}.`; }
- if(n<(R.minNoites||1)) return `A estadia mínima é de ${R.minNoites} noites.`;
+ for(const p of R.pacotesData||[]){ if(p.fechado&&a<p.ate&&b>p.de&&!(a<=p.de&&b>=p.ate)) return t("{p}: a reserva é do pacote completo, entrada em {a} e saída em {b}.",{p:t(p.nome),a:br(p.de),b:br(p.ate)}); }
+ if(n<(R.minNoites||1)) return t("A estadia mínima é de {n} noites.",{n:R.minNoites});
  if(R.regraFds!==false&&R.fdsSoSexDom) for(let s=a;s<b;s=add(s,1)){ if(pkDe(s)||R.feriados[s]||R.feriados[add(s,1)]) continue; const w=wdOf(s);
-  if(w===5&&!inS(add(s,1))&&!BUSY.has(add(s,1))) return "No fim de semana a reserva é de sexta a domingo. Escolha a saída no domingo.";
-  if(w===6&&!inS(add(s,-1))&&!BUSY.has(add(s,-1))) return "No fim de semana a reserva é de sexta a domingo. Escolha a entrada na sexta."; }
+  if(w===5&&!inS(add(s,1))&&!BUSY.has(add(s,1))) return t("No fim de semana a reserva é de sexta a domingo. Escolha a saída no domingo.");
+  if(w===6&&!inS(add(s,-1))&&!BUSY.has(add(s,-1))) return t("No fim de semana a reserva é de sexta a domingo. Escolha a entrada na sexta."); }
  return null; }
 const special=s=>hol(s)||!!pkDe(s)||(R.precosData||{})[s]>0;
 const nightV=s=>{ const ov=(R.precosData||{})[s]; if(ov>0) return ov; const p=pkDe(s); if(p) return Math.round(p.total/((D(p.ate)-D(p.de))/864e5)); const w=wdOf(s); return Math.round((w===5||w===6?R.avulso:R.semana)*(hol(s)?1+(R.feriadoPct||0)/100:1)); };
 const free=(a,b)=>{ for(let s=a;s<b;s=add(s,1)) if(BUSY.has(s)) return false; return true; };
 function cal(){ $("#mL").textContent=`${MO[vm]} ${vy}`;
  const f=new Date(Date.UTC(vy,vm,1)), dim=new Date(Date.UTC(vy,vm+1,0)).getUTCDate();
- let h=["D","S","T","Q","Q","S","S"].map(w=>`<span class="w">${w}</span>`).join(""); for(let i=0;i<f.getUTCDay();i++) h+="<span></span>";
+ let h=(TT.__W1||["D","S","T","Q","Q","S","S"]).map(w=>`<span class="w">${w}</span>`).join(""); for(let i=0;i<f.getUTCDay();i++) h+="<span></span>";
  for(let d=1;d<=dim;d++){ const s=iso(new Date(Date.UTC(vy,vm,d))), c=[], busy=BUSY.has(s), v=nightV(s);
   if(s===cin)c.push("s"); if(s===cout)c.push("e"); if(cin&&cout&&s>cin&&s<cout)c.push("in"); if(busy)c.push("busy"); if(special(s)&&!busy&&s>=today)c.push("sp");
   const canOut=cin&&!cout&&s>cin&&free(cin,s);
-  h+=`<button type="button" class="${c.join(" ")}" data-d="${s}" ${s<today||(busy&&!canOut)?"disabled":""} aria-label="${nice(s)}${busy?", ocupado":`, ${brl(v)} a noite`}" aria-pressed="${s===cin||s===cout}">${d}${s>=today&&!busy?`<small>${v>=1000?(v/1000).toFixed(1).replace(".",",")+"k":v}</small>`:""}</button>`; }
+  h+=`<button type="button" class="${c.join(" ")}" data-d="${s}" ${s<today||(busy&&!canOut)?"disabled":""} aria-label="${nice(s)}${busy?t(", ocupado"):t(", {v} a noite",{v:brl(v)})}" aria-pressed="${s===cin||s===cout}">${d}${s>=today&&!busy?`<small>${v>=1000?(v/1000).toFixed(1).replace(".",",")+"k":v}</small>`:""}</button>`; }
  $("#days").innerHTML=h; $("#mP").disabled=(vy===D(today).getUTCFullYear()&&vm===D(today).getUTCMonth()); qt(); }
 let Q=null;
 function qt(){ $("#qIn").textContent=cin?nice(cin):"—"; $("#qOut").textContent=cout?nice(cout):"—";
- $("#gC").textContent=guests; $("#gTxt").textContent=`${guests} ${guests>1?"pessoas":"pessoa"}`; $("#gM").disabled=guests<=1; $("#gPl").disabled=guests>=R.hospedes;
+ $("#gC").textContent=guests; $("#gTxt").textContent=guests>1?t("{n} pessoas",{n:guests}):t("1 pessoa"); $("#gM").disabled=guests<=1; $("#gPl").disabled=guests>=R.hospedes;
  const bb=$("#bookBtn"), q=$("#quote"), hi=$("#hint"); Q=null;
- if(!(cin&&cout)){ q.innerHTML=""; hi.textContent=cin?"Agora toque na data de saída.":"Toque na data de entrada e depois na de saída."; bb.dataset.ok=""; return; }
+ if(!(cin&&cout)){ q.innerHTML=""; hi.textContent=cin?t("Agora toque na data de saída."):t("Toque na data de entrada e depois na de saída."); bb.dataset.ok=""; return; }
  const r=rule(cin,cout), x=quote(cin,cout), xg=guests-(R.hospInclusos||99);
- q.innerHTML=`<ul class="lines"><li><span>${x.n} ${x.n>1?"noites":"noite"}</span><span>${brl(x.est)}</span></li>${x.desc?`<li class="off"><span>Desconto de ${x.dpct}%</span><span>− ${brl(x.desc)}</span></li>`:""}${x.ext?`<li><span>${xg} ${xg>1?"hóspedes extras":"hóspede extra"}</span><span>${brl(x.ext)}</span></li>`:""}${x.limp?`<li><span>Taxa de limpeza</span><span>${brl(x.limp)}</span></li>`:""}<li class="tot"><span>Total</span><span>${brl(x.total)}</span></li></ul>
- <details class="nights"><summary>Ver o valor noite a noite</summary><ol>${x.L.map(l=>`<li><span>${nice(l.s)} · ${esc(l.tag)}</span><span>${brl(l.v)}</span></li>`).join("")}</ol></details>`;
+ q.innerHTML=`<ul class="lines"><li><span>${nN(x.n)}</span><span>${brl(x.est)}</span></li>${x.desc?`<li class="off"><span>${t("Desconto de {p}%",{p:x.dpct})}</span><span>− ${brl(x.desc)}</span></li>`:""}${x.ext?`<li><span>${xg>1?t("{n} hóspedes extras",{n:xg}):t("1 hóspede extra")}</span><span>${brl(x.ext)}</span></li>`:""}${x.limp?`<li><span>${t("Taxa de limpeza")}</span><span>${brl(x.limp)}</span></li>`:""}<li class="tot"><span>${t("Total")}</span><span>${brl(x.total)}</span></li></ul>
+ <details class="nights"><summary>${t("Ver o valor noite a noite")}</summary><ol>${x.L.map(l=>`<li><span>${nice(l.s)} · ${esc(t(l.tag))}</span><span>${brl(l.v)}</span></li>`).join("")}</ol></details>`;
  if(r){ hi.textContent=r; bb.dataset.ok=""; return; }
- Q=x; hi.textContent=PAYON?`Datas livres. Garanta com o sinal de ${sinalLbl(x.total)} no Pix ou no cartão.`:ONLINE?"Datas livres na agenda. Envie o pedido e a gente confirma pelo WhatsApp.":"Envie o pedido e a gente confirma a disponibilidade pelo WhatsApp.";
+ Q=x; hi.textContent=PAYON?t("Datas livres. Garanta com o sinal de {s} no Pix ou no cartão.",{s:sinalLbl(x.total)}):ONLINE?t("Datas livres na agenda. Envie o pedido e a gente confirma pelo WhatsApp."):t("Envie o pedido e a gente confirma a disponibilidade pelo WhatsApp.");
  bb.dataset.ok="1"; }
 const toast=m=>{ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),3400); };
 /* pedido: nome e WhatsApp; vai para o painel (contato novo no funil) e abre a conversa já com os dados */
-const pd=$("#pedido"), pf=$("#pdForm"), telMask=v=>{const d=v.replace(/\D/g,"").slice(0,11);return d.length<3?d:d.length<8?`(${d.slice(0,2)}) ${d.slice(2)}`:`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`};
-const waMsg=()=>wa(`Quero reservar.\nEntrada: ${nice(cin)} (${br(cin)})\nSaída: ${nice(cout)} (${br(cout)})\nNoites: ${Q.n}\nHóspedes: ${guests}\nValor no site: ${brl(Q.total)}${$("#pdNome").value.trim()?`\nNome: ${$("#pdNome").value.trim()}`:""}`);
-const openPd=()=>{ $("#pdRes").innerHTML=`<b>${nice(cin)} a ${nice(cout)}</b><span>${Q.n} ${Q.n>1?"noites":"noite"} · ${guests} ${guests>1?"hóspedes":"hóspede"} · ${brl(Q.total)}</span>`; $("#pdErr").textContent=""; pd.classList.add("on"); document.documentElement.style.overflow="hidden"; setTimeout(()=>$("#pdNome").focus(),60); };
+const pd=$("#pedido"), pf=$("#pdForm"); let telMask=v=>{const d=v.replace(/\D/g,"").slice(0,11);return d.length<3?d:d.length<8?`(${d.slice(0,2)}) ${d.slice(2)}`:`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`};
+const waMsg=()=>{ const nm=$("#pdNome").value.trim(); return wa(t("Quero reservar.\nEntrada: {a}\nSaída: {b}\nNoites: {n}\nHóspedes: {g}\nValor no site: {v}",{a:`${nice(cin)} (${br(cin)})`,b:`${nice(cout)} (${br(cout)})`,n:Q.n,g:guests,v:brl(Q.total)})+(nm?"\n"+t("Nome: {n}",{n:nm}):"")); };
+const openPd=()=>{ $("#pdRes").innerHTML=`<b>${t("{a} a {b}",{a:nice(cin),b:nice(cout)})}</b><span>${nN(Q.n)} · ${nH(guests)} · ${brl(Q.total)}</span>`; $("#pdErr").textContent=""; pd.classList.add("on"); document.documentElement.style.overflow="hidden"; setTimeout(()=>$("#pdNome").focus(),60); };
 const closePd=()=>{ pd.classList.remove("on"); document.documentElement.style.overflow=""; };
-$("#bookBtn").addEventListener("click",e=>{ e.preventDefault(); if(curB&&curB.pending&&Date.now()<curB.expires_at){ bk.classList.add("on"); document.documentElement.style.overflow="hidden"; return; } if(!e.currentTarget.dataset.ok){ toast(cin&&cout?$("#hint").textContent:"Escolha primeiro as datas de entrada e saída no calendário."); $("#days").querySelector("button:not(:disabled)")?.focus(); return; } if(PAYON) openData(); else openPd(); });
+$("#bookBtn").addEventListener("click",e=>{ e.preventDefault(); if(curB&&curB.pending&&Date.now()<curB.expires_at){ bk.classList.add("on"); document.documentElement.style.overflow="hidden"; return; } if(!e.currentTarget.dataset.ok){ toast(cin&&cout?$("#hint").textContent:t("Escolha primeiro as datas de entrada e saída no calendário.")); $("#days").querySelector("button:not(:disabled)")?.focus(); return; } if(PAYON) openData(); else openPd(); });
 pd.addEventListener("click",e=>{ if(e.target===pd||e.target.closest("[data-x]")) closePd(); });
 addEventListener("keydown",e=>{ if(e.key==="Escape"&&pd.classList.contains("on")) closePd(); });
 $("#pdTel").addEventListener("input",e=>e.target.value=telMask(e.target.value));
+/* fora do português: telefone de outro país, com código do país e sem a máscara brasileira */
+if(LANG!=="pt"){ telMask=v=>v.replace(/[^\d+ ()-]/g,"").slice(0,20); $("#pdTel").placeholder="+55 21 9…"; }
 $("#pdGo").addEventListener("click",e=>{ const nome=$("#pdNome").value.trim(), tel=$("#pdTel").value.replace(/\D/g,"");
- if(nome.length<2||tel.length<10){ e.preventDefault(); $("#pdErr").textContent="Preencha seu nome e o WhatsApp com DDD."; return; }
+ if(nome.length<2||tel.length<10){ e.preventDefault(); $("#pdErr").textContent=t("Preencha seu nome e o WhatsApp com DDD."); return; }
  e.currentTarget.href=waMsg();
  try{ fetch(`${ADMIN}/api/public/${SLUG}/pedido`,{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({nome,whatsapp:tel,hospedes:guests,check_in:cin,check_out:cout})}).catch(()=>{}); }catch(err){}
- setTimeout(()=>{ closePd(); toast("Pedido enviado. Continue a conversa no WhatsApp para confirmar."); },400); });
+ setTimeout(()=>{ closePd(); toast(t("Pedido enviado. Continue a conversa no WhatsApp para confirmar.")); },400); });
 
 /* ---- Reserva com pagamento: dados, contrato assinado e Pix (ou cartão) na conta do Mercado Pago da casa ---- */
-const bk=document.createElement("div"); bk.id="bk"; bk.setAttribute("role","dialog"); bk.setAttribute("aria-modal","true"); bk.setAttribute("aria-label","Reserva"); document.body.appendChild(bk);
+const bk=document.createElement("div"); bk.id="bk"; bk.setAttribute("role","dialog"); bk.setAttribute("aria-modal","true"); bk.setAttribute("aria-label",t("Reserva")); document.body.appendChild(bk);
 let poll=null, timer=null, curB=null;
 function closeBook(){ bk.classList.remove("on"); document.documentElement.style.overflow=""; if(!(curB&&curB.pending)){ clearInterval(poll); clearInterval(timer); poll=timer=null; } }
 bk.addEventListener("click",e=>{ if(e.target===bk||e.target.closest("[data-x]")) closeBook(); });
 addEventListener("keydown",e=>{ if(e.key==="Escape"&&bk.classList.contains("on")) closeBook(); });
 const cpfMask=v=>v.replace(/\D/g,"").slice(0,11).replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");
 const brl2=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const hr=h=>{ const m=String(h||"").match(/^(\d{1,2})h(\d{2})?$/); if(!m||LANG==="pt") return h; const H=+m[1], M=m[2]||"00"; return LANG==="en"?`${H%12||12}${M!=="00"?":"+M:""} ${H<12?"AM":"PM"}`:LANG==="fr"?`${H}h${M!=="00"?M:""}`:`${H}:${M}`; };
 let PAY={tipo:"pix",pix:"sinal",outro:"",card:"sinal"}, PARC=null, CUPOM=null;
 const descCupom=q=>CUPOM&&CUPOM.ci===cin&&CUPOM.co===cout?Math.min(q.est-q.desc,CUPOM.desconto):0;
 const totalAll=q=>q.total-descCupom(q);
@@ -786,58 +821,58 @@ function payNow(q){ const all=totalAll(q), sinal=sinalOf(all);
  if(PAY.pix==="outro"){ const v=parseFloat(String(PAY.outro).replace(/\./g,"").replace(",",".")); if(v>0){ const ag=Math.max(sinal,Math.min(all,Math.round(v))); return {agora:ag,rest:all-ag}; } }
  return {agora:sinal,rest:all-sinal}; }
 function summary(q){ const pn=payNow(q), all=totalAll(q), xg=guests-(R.hospInclusos||99);
- return `<div class="bk-sum"><div><small>Entrada</small><b>${nice(cin)}</b><span>a partir das ${esc(R.checkin)}</span></div><div><small>Saída</small><b>${nice(cout)}</b><span>até as ${esc(R.checkout)}</span></div>
- <div class="bk-money"><p><span>${q.n} ${q.n>1?"noites":"noite"} · ${guests} ${guests>1?"hóspedes":"hóspede"}</span><b>${brl(q.est)}</b></p>${q.desc?`<p><span>Desconto de ${q.dpct}%</span><b>− ${brl(q.desc)}</b></p>`:""}${q.ext?`<p><span>${xg} ${xg>1?"hóspedes extras":"hóspede extra"}</span><b>${brl(q.ext)}</b></p>`:""}${q.limp?`<p><span>Taxa de limpeza</span><b>${brl(q.limp)}</b></p>`:""}${descCupom(q)?`<p><span>Cupom ${esc(CUPOM.code)}</span><b>− ${brl2(descCupom(q))}</b></p>`:""}<p class="tt"><span>Total</span><b>${brl2(all)}</b></p>
- ${PAY.tipo==="cartao"?`<p class="hl"><span>${pn.cardSinal?"Sinal agora no cartão (com a taxa)":"No cartão (com a taxa)"}</span><b>${brl(pn.cartao)}</b></p>`:`<p class="hl"><span>${pn.rest>0?"Agora no Pix":"Total agora no Pix"}</span><b>${brl(pn.agora)}</b></p>`}${pn.rest>0?`<p><span>Restante, até o check-in</span><b>${brl(pn.rest)}</b></p>`:""}</div></div>`; }
-async function loadParc(all){ const box=$("#parc"); if(!box) return; if(PARC&&PARC.base===all){ drawParc(); return; } box.innerHTML='<p class="bk-note">Calculando as parcelas…</p>';
+ return `<div class="bk-sum"><div><small>${t("Entrada")}</small><b>${nice(cin)}</b><span>${t("a partir das {h}",{h:esc(hr(R.checkin))})}</span></div><div><small>${t("Saída")}</small><b>${nice(cout)}</b><span>${t("até as {h}",{h:esc(hr(R.checkout))})}</span></div>
+ <div class="bk-money"><p><span>${nN(q.n)} · ${nH(guests)}</span><b>${brl(q.est)}</b></p>${q.desc?`<p><span>${t("Desconto de {p}%",{p:q.dpct})}</span><b>− ${brl(q.desc)}</b></p>`:""}${q.ext?`<p><span>${xg>1?t("{n} hóspedes extras",{n:xg}):t("1 hóspede extra")}</span><b>${brl(q.ext)}</b></p>`:""}${q.limp?`<p><span>${t("Taxa de limpeza")}</span><b>${brl(q.limp)}</b></p>`:""}${descCupom(q)?`<p><span>${t("Cupom {c}",{c:esc(CUPOM.code)})}</span><b>− ${brl2(descCupom(q))}</b></p>`:""}<p class="tt"><span>${t("Total")}</span><b>${brl2(all)}</b></p>
+ ${PAY.tipo==="cartao"?`<p class="hl"><span>${pn.cardSinal?t("Sinal agora no cartão (com a taxa)"):t("No cartão (com a taxa)")}</span><b>${brl(pn.cartao)}</b></p>`:`<p class="hl"><span>${pn.rest>0?t("Agora no Pix"):t("Total agora no Pix")}</span><b>${brl(pn.agora)}</b></p>`}${pn.rest>0?`<p><span>${t("Restante, até o check-in")}</span><b>${brl(pn.rest)}</b></p>`:""}</div></div>`; }
+async function loadParc(all){ const box=$("#parc"); if(!box) return; if(PARC&&PARC.base===all){ drawParc(); return; } box.innerHTML=`<p class="bk-note">${t("Calculando as parcelas…")}</p>`;
  try{ const r=await fetch(`${ADMIN}/api/public/${SLUG}/parcelas?valor=${Math.round(all*100)}`); const j=await r.json(); if(!r.ok) throw 0; PARC={base:all,...j}; }catch(e){ PARC={base:all,cartao:Math.round(cardVal(all)*100),parcelas:[]}; } drawParc(); }
 function drawParc(){ const box=$("#parc"); if(!box||!PARC) return; const ps=PARC.parcelas||[];
- box.innerHTML=ps.length?`<table class="bk-parc"><tbody>${ps.map(p=>`<tr><td>${p.n}x</td><td>${brl2(p.parcela/100)}</td><td>${p.n===1?"à vista no cartão":`total ${brl2(p.total/100)}`}</td></tr>`).join("")}</tbody></table>`:`<p class="bk-note">À vista: ${brl2(PARC.cartao/100)}. As parcelas aparecem na tela do Mercado Pago.</p>`; }
+ box.innerHTML=ps.length?`<table class="bk-parc"><tbody>${ps.map(p=>`<tr><td>${p.n}x</td><td>${brl2(p.parcela/100)}</td><td>${p.n===1?t("à vista no cartão"):t("total {v}",{v:brl2(p.total/100)})}</td></tr>`).join("")}</tbody></table>`:`<p class="bk-note">${t("À vista: {v}. As parcelas aparecem na tela do Mercado Pago.",{v:brl2(PARC.cartao/100)})}</p>`; }
 const payload=()=>({pagamento:PAY.tipo,cartaoValor:PAY.card,pixValor:PAY.pix,pixOutro:PAY.outro,cupom:CUPOM&&CUPOM.ci===cin&&CUPOM.co===cout?CUPOM.code:""});
 function openData(){ const q=quote(cin,cout); const sn=()=>sinalLbl(totalAll(q));
- bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="Fechar">×</button><p class="bk-k">Reserva direta · Mata Mansa</p><h3>Seus dados e pagamento</h3><div id="bkSum">${summary(q)}</div>
+ bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="${t("Fechar")}">×</button><p class="bk-k">${t("Reserva direta · Mata Mansa")}</p><h3>${t("Seus dados e pagamento")}</h3><div id="bkSum">${summary(q)}</div>
  <form id="bkF" novalidate>
-  <label>Nome completo<input name="name" autocomplete="name" required></label>
-  <div class="bk-2"><label>CPF<input name="cpf" inputmode="numeric" autocomplete="off" required></label><label>WhatsApp<input name="phone" inputmode="tel" autocomplete="tel" placeholder="(73) 9…" required></label></div>
-  <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
-  <label>Endereço completo<input name="address" autocomplete="street-address"></label>
-  ${guests>1?'<label>Nomes dos acompanhantes<input name="companion"></label>':''}
-  <label>Contato de emergência (nome e telefone)<input name="emergency"></label>
-  <label>Observações <em>(opcional)</em><input name="notes" placeholder="Pet, comemoração, horário de chegada…"></label>
-  <div class="bk-cupom"><label for="cpIn">Tem um cupom de desconto?</label><div class="bk-cprow"><input id="cpIn" autocomplete="off" autocapitalize="characters" placeholder="Digite o cupom" value="${descCupom(q)?esc(CUPOM.code):""}"><button type="button" id="cpAp">${descCupom(q)?"Tirar":"Aplicar"}</button></div><p class="bk-cpmsg" id="cpMsg" role="status">${descCupom(q)?`Cupom aplicado: − ${brl2(descCupom(q))}.`:""}</p></div>
-  <fieldset class="bk-pay"><legend>Como você quer pagar?</legend>
-   <div class="bk-seg" role="radiogroup" aria-label="Forma de pagamento"><button type="button" role="radio" data-pay="pix">Pix</button>${R.cartao!==false?'<button type="button" role="radio" data-pay="cartao">Cartão de crédito</button>':''}</div>
+  <label>${t("Nome completo")}<input name="name" autocomplete="name" required></label>
+  <div class="bk-2"><label>${t("CPF")}<input name="cpf" inputmode="numeric" autocomplete="off" required></label><label>WhatsApp<input name="phone" inputmode="tel" autocomplete="tel" placeholder="${LANG==="pt"?"(73) 9…":"+55 21 9…"}" required></label></div>${LANG!=="pt"?`<p class="bk-note">${t("Não tem CPF? Fale com a gente no WhatsApp e a gente faz a reserva para você.")}</p>`:""}
+  <label>${t("E-mail")}<input name="email" type="email" autocomplete="email" required></label>
+  <label>${t("Endereço completo")}<input name="address" autocomplete="street-address"></label>
+  ${guests>1?`<label>${t("Nomes dos acompanhantes")}<input name="companion"></label>`:""}
+  <label>${t("Contato de emergência (nome e telefone)")}<input name="emergency"></label>
+  <label>${t("Observações")} <em>${t("(opcional)")}</em><input name="notes" placeholder="${t("Pet, comemoração, horário de chegada…")}"></label>
+  <div class="bk-cupom"><label for="cpIn">${t("Tem um cupom de desconto?")}</label><div class="bk-cprow"><input id="cpIn" autocomplete="off" autocapitalize="characters" placeholder="${t("Digite o cupom")}" value="${descCupom(q)?esc(CUPOM.code):""}"><button type="button" id="cpAp">${descCupom(q)?t("Tirar"):t("Aplicar")}</button></div><p class="bk-cpmsg" id="cpMsg" role="status">${descCupom(q)?t("Cupom aplicado: − {v}.",{v:brl2(descCupom(q))}):""}</p></div>
+  <fieldset class="bk-pay"><legend>${t("Como você quer pagar?")}</legend>
+   <div class="bk-seg" role="radiogroup" aria-label="${t("Forma de pagamento")}"><button type="button" role="radio" data-pay="pix">Pix</button>${R.cartao!==false?`<button type="button" role="radio" data-pay="cartao">${t("Cartão de crédito")}</button>`:""}</div>
    <div id="payPix">
-    <label class="bk-rad"><input type="radio" name="pixValor" value="sinal"><span><b class="sn">Sinal de ${sn()} agora</b><br>O restante você paga até o check-in; a gente avisa perto da data.</span></label>
-    <label class="bk-rad"><input type="radio" name="pixValor" value="outro"><span><b>Outro valor agora</b><br>A partir de ${sn()}; o restante até o check-in.<input class="bk-outro" name="pixOutro" inputmode="decimal" placeholder="Valor em R$" aria-label="Valor do Pix agora"></span></label>
-    <label class="bk-rad"><input type="radio" name="pixValor" value="total"><span><b>Valor total agora</b><br>Paga tudo de uma vez e não fica nada para depois.</span></label>
+    <label class="bk-rad"><input type="radio" name="pixValor" value="sinal"><span><b class="sn">${t("Sinal de {s} agora",{s:sn()})}</b><br>${t("O restante você paga até o check-in; a gente avisa perto da data.")}</span></label>
+    <label class="bk-rad"><input type="radio" name="pixValor" value="outro"><span><b>${t("Outro valor agora")}</b><br>${t("A partir de {s}; o restante até o check-in.",{s:sn()})}<input class="bk-outro" name="pixOutro" inputmode="decimal" placeholder="${t("Valor em R$")}" aria-label="${t("Valor do Pix agora")}"></span></label>
+    <label class="bk-rad"><input type="radio" name="pixValor" value="total"><span><b>${t("Valor total agora")}</b><br>${t("Paga tudo de uma vez e não fica nada para depois.")}</span></label>
    </div>
    <div id="payCard" hidden>
-    <label class="bk-rad"><input type="radio" name="cardValor" value="sinal"><span><b class="sn">Sinal de ${sn()} no cartão</b><br>O restante você paga até o check-in.</span></label>
-    <label class="bk-rad"><input type="radio" name="cardValor" value="total"><span><b>Valor total no cartão</b><br>Paga tudo de uma vez, em até ${R.cartaoParcelas||10}x.</span></label>
-    <p class="bk-note">No cartão, o valor inclui a taxa da operadora. Parcelando, o Mercado Pago cobra juros em cada parcela. No Pix não tem acréscimo.</p>
+    <label class="bk-rad"><input type="radio" name="cardValor" value="sinal"><span><b class="sn">${t("Sinal de {s} no cartão",{s:sn()})}</b><br>${t("O restante você paga até o check-in.")}</span></label>
+    <label class="bk-rad"><input type="radio" name="cardValor" value="total"><span><b>${t("Valor total no cartão")}</b><br>${t("Paga tudo de uma vez, em até {n}x.",{n:R.cartaoParcelas||10})}</span></label>
+    <p class="bk-note">${t("No cartão, o valor inclui a taxa da operadora. Parcelando, o Mercado Pago cobra juros em cada parcela. No Pix não tem acréscimo.")}</p>
     <div id="parc"></div>
    </div>
   </fieldset>
-  <div class="bk-sign"><p class="bk-signh">Contrato e assinatura</p>
-   <p class="bk-note">Resumo: até ${R.hospedes} hóspedes; entrada a partir das ${esc(R.checkin)} e saída até as ${esc(R.checkout)}. Desistência: até 7 dias depois da reserva ou com 30 dias ou mais de antecedência, devolução de tudo; entre 29 e 7 dias, o sinal fica retido; com menos de 7 dias, retenção de ${retPct()}% do total (sinal incluído).</p>
-   <button type="button" class="bk-read" id="bkCt">Ler o contrato e assinar</button>
-   <div class="bk-ctbox" id="bkCtBox" hidden tabindex="0" aria-label="Contrato de locação por temporada"></div>
-   <p class="bk-hint" id="bkHint" hidden>Role o contrato até o fim para liberar a assinatura.</p>
+  <div class="bk-sign"><p class="bk-signh">${t("Contrato e assinatura")}</p>
+   <p class="bk-note">${t("Resumo: até {n} hóspedes; entrada a partir das {ci} e saída até as {co}. Desistência: até 7 dias depois da reserva ou com 30 dias ou mais de antecedência, devolução de tudo; entre 29 e 7 dias, o sinal fica retido; com menos de 7 dias, retenção de {p}% do total (sinal incluído).",{n:R.hospedes,ci:esc(hr(R.checkin)),co:esc(hr(R.checkout)),p:retPct()})}</p>${LANG!=="pt"?`<p class="bk-note">${t("O contrato é em português, conforme a lei brasileira.")}</p>`:""}
+   <button type="button" class="bk-read" id="bkCt">${t("Ler o contrato e assinar")}</button>
+   <div class="bk-ctbox" id="bkCtBox" hidden tabindex="0" aria-label="${t("Contrato de locação por temporada")}"></div>
+   <p class="bk-hint" id="bkHint" hidden>${t("Role o contrato até o fim para liberar a assinatura.")}</p>
    <div class="bk-sigbox" id="bkSig" hidden>
-    <label>Digite seu nome completo para assinar<input name="assinatura" autocomplete="off" autocapitalize="words" placeholder="Seu nome completo"></label>
-    <label class="bk-ok"><input type="checkbox" name="accept"><span>Li o contrato inteiro, concordo e assino eletronicamente.</span></label>
+    <label>${t("Digite seu nome completo para assinar")}<input name="assinatura" autocomplete="off" autocapitalize="words" placeholder="${t("Seu nome completo")}"></label>
+    <label class="bk-ok"><input type="checkbox" name="accept"><span>${t("Li o contrato inteiro, concordo e assino eletronicamente.")}</span></label>
    </div></div>
   <p class="bk-err" id="bkErr" role="alert"></p>
-  <button class="btn bk-go" type="submit"><span style="display:flex;gap:10px;align-items:center"><svg><use href="#i-cal"/></svg><i class="bk-golbl">Gerar o Pix</i></span><span class="ic"><svg><use href="#i-arrow"/></svg></span></button>
-  <p class="bk-note">As datas só ficam reservadas quando o pagamento é confirmado. Seus dados vão só para o contrato da estadia.</p>
+  <button class="btn bk-go" type="submit"><span style="display:flex;gap:10px;align-items:center"><svg><use href="#i-cal"/></svg><i class="bk-golbl">${t("Gerar o Pix")}</i></span><span class="ic"><svg><use href="#i-arrow"/></svg></span></button>
+  <p class="bk-note">${t("As datas só ficam reservadas quando o pagamento é confirmado. Seus dados vão só para o contrato da estadia.")}</p>
  </form></div>`;
  bk.classList.add("on"); document.documentElement.style.overflow="hidden";
  const f=$("#bkF"); f.cpf.addEventListener("input",e=>e.target.value=cpfMask(e.target.value)); f.phone.addEventListener("input",e=>e.target.value=telMask(e.target.value));
- const lbl=()=>{ const pn=payNow(q); return PAY.tipo==="cartao"?(pn.cardSinal?`Pagar o sinal de ${brl(pn.cartao)} no cartão`:`Pagar ${brl(pn.cartao)} no cartão`):`Gerar o Pix de ${brl(pn.agora)}`; };
+ const lbl=()=>{ const pn=payNow(q); return PAY.tipo==="cartao"?(pn.cardSinal?t("Pagar o sinal de {v} no cartão",{v:brl(pn.cartao)}):t("Pagar {v} no cartão",{v:brl(pn.cartao)})):t("Gerar o Pix de {v}",{v:brl(pn.agora)}); };
  const upd=()=>{ bk.querySelectorAll("[data-pay]").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.pay===PAY.tipo))); $("#payPix").hidden=PAY.tipo!=="pix"; $("#payCard").hidden=PAY.tipo!=="cartao";
   f.querySelectorAll('input[name="cardValor"]').forEach(r=>r.checked=r.value===PAY.card); f.querySelectorAll('input[name="pixValor"]').forEach(r=>r.checked=r.value===PAY.pix); f.pixOutro.disabled=PAY.pix!=="outro";
-  f.querySelectorAll("b.sn").forEach((b,i)=>b.textContent=i?`Sinal de ${sn()} no cartão`:`Sinal de ${sn()} agora`);
+  f.querySelectorAll("b.sn").forEach((b,i)=>b.textContent=i?t("Sinal de {s} no cartão",{s:sn()}):t("Sinal de {s} agora",{s:sn()}));
   $("#bkSum").innerHTML=summary(q); f.querySelector(".bk-golbl").textContent=lbl(); if(PAY.tipo==="cartao") loadParc(payNow(q).agora); };
  bk.querySelectorAll("[data-pay]").forEach(b=>b.onclick=()=>{ PAY.tipo=b.dataset.pay; upd(); });
  f.querySelectorAll('input[name="cardValor"]').forEach(r=>r.onchange=()=>{ PAY.card=r.value; upd(); });
@@ -847,75 +882,75 @@ function openData(){ const q=quote(cin,cout); const sn=()=>sinalLbl(totalAll(q))
  const cpIn=$("#cpIn"), cpAp=$("#cpAp"), cpMsg=$("#cpMsg");
  cpIn.addEventListener("input",()=>{ cpIn.value=cpIn.value.toUpperCase().replace(/\s+/g,""); });
  cpIn.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); cpAp.click(); } });
- cpAp.onclick=async()=>{ if(descCupom(q)){ CUPOM=null; cpIn.value=""; cpAp.textContent="Aplicar"; cpMsg.textContent=""; cpMsg.className="bk-cpmsg"; PARC=null; upd(); return; }
-  const code=cpIn.value.trim(); if(!code){ cpMsg.textContent="Digite o cupom."; cpMsg.className="bk-cpmsg err"; return; }
+ cpAp.onclick=async()=>{ if(descCupom(q)){ CUPOM=null; cpIn.value=""; cpAp.textContent=t("Aplicar"); cpMsg.textContent=""; cpMsg.className="bk-cpmsg"; PARC=null; upd(); return; }
+  const code=cpIn.value.trim(); if(!code){ cpMsg.textContent=t("Digite o cupom."); cpMsg.className="bk-cpmsg err"; return; }
   cpAp.disabled=true; cpAp.textContent="…";
   try{ const r=await fetch(`${ADMIN}/api/public/${SLUG}/cupom`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({cupom:code,check_in:cin,check_out:cout})}); const j=await r.json().catch(()=>({}));
-   if(!r.ok) throw new Error(j.error||"Cupom inválido.");
-   CUPOM={code:j.code,desconto:j.desconto,ci:cin,co:cout}; cpIn.value=j.code; cpAp.textContent="Tirar"; cpMsg.textContent=`Cupom aplicado: − ${brl2(j.desconto)}.`; cpMsg.className="bk-cpmsg ok"; PARC=null; upd();
-  }catch(x){ cpMsg.textContent=x.message; cpMsg.className="bk-cpmsg err"; cpAp.textContent="Aplicar"; }
+   if(!r.ok) throw new Error(LANG==="pt"&&j.error||t("Cupom inválido."));
+   CUPOM={code:j.code,desconto:j.desconto,ci:cin,co:cout}; cpIn.value=j.code; cpAp.textContent=t("Tirar"); cpMsg.textContent=t("Cupom aplicado: − {v}.",{v:brl2(j.desconto)}); cpMsg.className="bk-cpmsg ok"; PARC=null; upd();
+  }catch(x){ cpMsg.textContent=x.message; cpMsg.className="bk-cpmsg err"; cpAp.textContent=t("Aplicar"); }
   cpAp.disabled=false; };
  upd(); setTimeout(()=>f.name.focus(),50);
  let LIDO=false, T0=0;
  const checkFim=()=>{ const box=$("#bkCtBox"); if(!LIDO&&box.scrollTop+box.clientHeight>=box.scrollHeight-24){ LIDO=true; $("#bkHint").hidden=true; $("#bkSig").hidden=false; } };
  $("#bkCtBox").addEventListener("scroll",checkFim,{passive:true});
  $("#bkCt").addEventListener("click",async e=>{ e.preventDefault(); const er=$("#bkErr"); er.textContent=""; const v0=Object.fromEntries(new FormData(f));
-  if(!v0.name.trim().includes(" ")) return er.textContent="Antes de ler o contrato, coloque o nome completo."; if(v0.cpf.replace(/\D/g,"").length!==11) return er.textContent="Antes de ler o contrato, confira o CPF.";
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v0.email.trim())) return er.textContent="Antes de ler o contrato, confira o e-mail."; if(v0.phone.replace(/\D/g,"").length<10) return er.textContent="Antes de ler o contrato, confira o WhatsApp com DDD.";
-  const box=$("#bkCtBox"); box.hidden=false; box.innerHTML="<p>Carregando o contrato…</p>"; $("#bkCt").textContent="Atualizar o contrato com os meus dados";
+  if(!v0.name.trim().includes(" ")) return er.textContent=t("Antes de ler o contrato, coloque o nome completo."); if(v0.cpf.replace(/\D/g,"").length!==11) return er.textContent=t("Antes de ler o contrato, confira o CPF.");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v0.email.trim())) return er.textContent=t("Antes de ler o contrato, confira o e-mail."); if(v0.phone.replace(/\D/g,"").length<10) return er.textContent=t("Antes de ler o contrato, confira o WhatsApp com DDD.");
+  const box=$("#bkCtBox"); box.hidden=false; box.innerHTML=`<p>${t("Carregando o contrato…")}</p>`; $("#bkCt").textContent=t("Atualizar o contrato com os meus dados");
   try{ const v=Object.fromEntries(new FormData(f)); const r=await fetch(`${ADMIN}/api/public/${SLUG}/contract-preview`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...v,...payload(),guests,check_in:cin,check_out:cout})}); const j=await r.json(); if(!r.ok) throw 0;
    box.innerHTML=j.html; box.scrollTop=0; if(!T0) T0=Date.now(); if(!LIDO){ $("#bkHint").hidden=false; setTimeout(checkFim,60); }
-  }catch(x){ box.innerHTML="<p>Não consegui abrir o contrato agora. Tente de novo.</p>"; } });
+  }catch(x){ box.innerHTML=`<p>${t("Não consegui abrir o contrato agora. Tente de novo.")}</p>`; } });
  f.addEventListener("submit",async e=>{ e.preventDefault(); const er=$("#bkErr"); er.textContent=""; const v=Object.fromEntries(new FormData(f));
   const nn=x=>String(x||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim();
-  if(!LIDO){ er.textContent=$("#bkCtBox").hidden?"Toque em \"Ler o contrato e assinar\" e role o contrato até o fim.":"Role o contrato até o fim para assinar."; $("#bkCt").scrollIntoView({block:"center"}); return; }
-  if(!v.assinatura||nn(v.assinatura)!==nn(v.name)) return er.textContent="Para assinar, digite o seu nome completo igual ao do cadastro.";
-  if(!f.accept.checked) return er.textContent="Marque que leu o contrato, concorda e assina.";
-  if(!v.name.trim().includes(" ")) return er.textContent="Coloque o nome completo."; if(v.cpf.replace(/\D/g,"").length!==11) return er.textContent="Confira o CPF.";
-  if(PAY.tipo==="pix"&&PAY.pix==="outro"){ const n=parseFloat(String(PAY.outro).replace(/\./g,"").replace(",",".")); if(!(n>0)) return er.textContent="Coloque o valor do Pix que você quer pagar agora."; if(n<sinalOf(totalAll(q))) return er.textContent=`O valor mínimo agora é ${brl(sinalOf(totalAll(q)))}.`; }
-  const go=f.querySelector(".bk-go"); go.disabled=true; f.querySelector(".bk-golbl").textContent=PAY.tipo==="cartao"?"Gerando o pagamento…":"Gerando o Pix…";
+  if(!LIDO){ er.textContent=$("#bkCtBox").hidden?t("Toque em \"Ler o contrato e assinar\" e role o contrato até o fim."):t("Role o contrato até o fim para assinar."); $("#bkCt").scrollIntoView({block:"center"}); return; }
+  if(!v.assinatura||nn(v.assinatura)!==nn(v.name)) return er.textContent=t("Para assinar, digite o seu nome completo igual ao do cadastro.");
+  if(!f.accept.checked) return er.textContent=t("Marque que leu o contrato, concorda e assina.");
+  if(!v.name.trim().includes(" ")) return er.textContent=t("Coloque o nome completo."); if(v.cpf.replace(/\D/g,"").length!==11) return er.textContent=t("Confira o CPF.");
+  if(PAY.tipo==="pix"&&PAY.pix==="outro"){ const n=parseFloat(String(PAY.outro).replace(/\./g,"").replace(",",".")); if(!(n>0)) return er.textContent=t("Coloque o valor do Pix que você quer pagar agora."); if(n<sinalOf(totalAll(q))) return er.textContent=t("O valor mínimo agora é {v}.",{v:brl(sinalOf(totalAll(q)))}); }
+  const go=f.querySelector(".bk-go"); go.disabled=true; f.querySelector(".bk-golbl").textContent=PAY.tipo==="cartao"?t("Gerando o pagamento…"):t("Gerando o Pix…");
   try{ const r=await fetch(`${ADMIN}/api/public/${SLUG}/book`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...v,...payload(),accept:true,leitura:{rolou:LIDO,segundos:T0?Math.round((Date.now()-T0)/1000):0},guests,check_in:cin,check_out:cout})});
-   const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||"Não deu certo. Tente de novo.");
+   const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(LANG==="pt"&&j.error||(j.error?t("Não deu certo: {e}",{e:j.error}):t("Não deu certo. Tente de novo.")));
    j.ci=cin; j.co=cout; curB=j; try{ localStorage.setItem("mm_cur",JSON.stringify(j)); }catch(x){} if(j.pagamento==="cartao") showCard(j); else showPix(j);
-  }catch(x){ er.innerHTML=`${esc(x.message)} <a href="${wa(`Tentei reservar pelo site de ${br(cin)} a ${br(cout)} e não consegui.`)}" target="_blank" rel="noopener">Falar no WhatsApp</a>`; go.disabled=false; f.querySelector(".bk-golbl").textContent=lbl(); }
+  }catch(x){ er.innerHTML=`${esc(x.message)} <a href="${wa(t("Tentei reservar pelo site de {a} a {b} e não consegui.",{a:br(cin),b:br(cout)}))}" target="_blank" rel="noopener">${t("Falar no WhatsApp")}</a>`; go.disabled=false; f.querySelector(".bk-golbl").textContent=lbl(); }
  }); }
 function poller(j){ clearInterval(poll); poll=setInterval(async()=>{ try{ const r=await fetch(`${ADMIN}/api/public/status/${j.id}?t=${encodeURIComponent(j.token)}`,{cache:"no-store"}); const s=await r.json();
  if(s.status==="confirmada") done(j); else if(s.status==="expirada") expired(); else if(s.status==="devolver") late(j); }catch(e){} },4000); }
 function startTimer(j){ clearInterval(timer); const tick=()=>{ const ms=j.expires_at-Date.now(); if(ms<=0){ clearInterval(timer); return; } const m=Math.floor(ms/60000), s=Math.floor(ms%60000/1000); const t=$("#bkT"); if(t) t.textContent=`${pad(m)}:${pad(s)}`; }; tick(); timer=setInterval(tick,1000); }
 function showCard(j){ j.pending=true;
- bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="Fechar">×</button><p class="bk-k">Reserva ${esc(j.id)}</p><h3>Pague no cartão de crédito</h3>
- <p class="bk-lead">${j.restante>0?`Sinal: <b>${brl2(j.cartao)}</b> (o restante, ${brl2(j.restante)}, até o check-in),`:`Valor: <b>${brl2(j.cartao)}</b>`} à vista ou em até ${R.cartaoParcelas||10}x. O pagamento abre na página segura do Mercado Pago; quando for aprovado, a reserva se confirma sozinha nesta tela.</p>
- <a class="btn bk-go" href="${esc(j.card_url)}" target="_blank" rel="noopener"><span>Abrir o pagamento</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
- <button class="bk-copy" type="button">Copiar o link de pagamento</button>
- <p class="bk-wait"><i></i><span>Aguardando o pagamento · link válido por <b id="bkT">30:00</b></span></p>
- <p class="bk-note"><a href="${esc(j.contract_url)}" target="_blank" rel="noopener">Ver o contrato aceito</a></p></div>`;
+ bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="${t("Fechar")}">×</button><p class="bk-k">${t("Reserva {id}",{id:esc(j.id)})}</p><h3>${t("Pague no cartão de crédito")}</h3>
+ <p class="bk-lead">${j.restante>0?t("Sinal: <b>{v}</b> (o restante, {r}, até o check-in),",{v:brl2(j.cartao),r:brl2(j.restante)}):t("Valor: <b>{v}</b>",{v:brl2(j.cartao)})} ${t("à vista ou em até {n}x. O pagamento abre na página segura do Mercado Pago; quando for aprovado, a reserva se confirma sozinha nesta tela.",{n:R.cartaoParcelas||10})}</p>
+ <a class="btn bk-go" href="${esc(j.card_url)}" target="_blank" rel="noopener"><span>${t("Abrir o pagamento")}</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
+ <button class="bk-copy" type="button">${t("Copiar o link de pagamento")}</button>
+ <p class="bk-wait"><i></i><span>${t("Aguardando o pagamento · link válido por")} <b id="bkT">30:00</b></span></p>
+ <p class="bk-note"><a href="${esc(j.contract_url)}" target="_blank" rel="noopener">${t("Ver o contrato aceito")}</a></p></div>`;
  bk.classList.add("on"); document.documentElement.style.overflow="hidden";
- const cp=bk.querySelector(".bk-copy"); cp.onclick=()=>{ (navigator.clipboard?navigator.clipboard.writeText(j.card_url):Promise.reject()).then(()=>{cp.textContent="Link copiado ✓";},()=>{cp.textContent=j.card_url;}); };
+ const cp=bk.querySelector(".bk-copy"); cp.onclick=()=>{ (navigator.clipboard?navigator.clipboard.writeText(j.card_url):Promise.reject()).then(()=>{cp.textContent=t("Link copiado ✓");},()=>{cp.textContent=j.card_url;}); };
  startTimer(j); poller(j); }
 (()=>{ try{ const qs=new URLSearchParams(location.search); if(!qs.has("pagamento")) return; const j=JSON.parse(localStorage.getItem("mm_cur")||"null"); if(!j||!j.id||Date.now()>j.expires_at+3*3600e3) return; curB=j; history.replaceState(null,"",location.pathname+"#reserva"); showCard(j); }catch(e){} })();
 function showPix(j){ j.pending=true;
- bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="Fechar">×</button><p class="bk-k">Reserva ${esc(j.id)}</p><h3>${j.restante>0?"Pague o sinal no Pix":"Pague no Pix"}</h3>
- <p class="bk-lead">Valor: <b>${brl2(j.sinal)}</b>. Assim que o Pix entrar, a reserva se confirma sozinha nesta tela.</p>
- ${j.qr_code_base64?`<img class="bk-qr" alt="QR Code do Pix" src="data:image/png;base64,${j.qr_code_base64}">`:''}
- <label class="bk-cc">Pix copia e cola<textarea readonly rows="3">${esc(j.qr_code||"")}</textarea></label>
- <button class="bk-copy" type="button">Copiar código Pix</button>
- <p class="bk-wait"><i></i><span>Aguardando o pagamento · <b id="bkT">30:00</b></span></p>
- <p class="bk-note">${j.restante>0?`Restante de ${brl2(j.restante)} até o check-in. `:"Pagamento integral: não fica nada para depois. "}<a href="${esc(j.contract_url)}" target="_blank" rel="noopener">Ver o contrato aceito</a></p></div>`;
+ bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="${t("Fechar")}">×</button><p class="bk-k">${t("Reserva {id}",{id:esc(j.id)})}</p><h3>${j.restante>0?t("Pague o sinal no Pix"):t("Pague no Pix")}</h3>
+ <p class="bk-lead">${t("Valor: <b>{v}</b>. Assim que o Pix entrar, a reserva se confirma sozinha nesta tela.",{v:brl2(j.sinal)})}</p>
+ ${j.qr_code_base64?`<img class="bk-qr" alt="${t("QR Code do Pix")}" src="data:image/png;base64,${j.qr_code_base64}">`:''}
+ <label class="bk-cc">${t("Pix copia e cola")}<textarea readonly rows="3">${esc(j.qr_code||"")}</textarea></label>
+ <button class="bk-copy" type="button">${t("Copiar código Pix")}</button>
+ <p class="bk-wait"><i></i><span>${t("Aguardando o pagamento ·")} <b id="bkT">30:00</b></span></p>
+ <p class="bk-note">${j.restante>0?t("Restante de {v} até o check-in.",{v:brl2(j.restante)}):t("Pagamento integral: não fica nada para depois.")} <a href="${esc(j.contract_url)}" target="_blank" rel="noopener">${t("Ver o contrato aceito")}</a></p></div>`;
  bk.classList.add("on"); document.documentElement.style.overflow="hidden";
  const ta=bk.querySelector("textarea"), cp=bk.querySelector(".bk-copy");
- cp.onclick=()=>{ (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>{cp.textContent="Código copiado ✓";},()=>{ta.select();try{document.execCommand("copy");}catch(e){}cp.textContent="Código copiado ✓";}); };
+ cp.onclick=()=>{ (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>{cp.textContent=t("Código copiado ✓");},()=>{ta.select();try{document.execCommand("copy");}catch(e){}cp.textContent=t("Código copiado ✓");}); };
  startTimer(j); poller(j); }
 function done(j){ j.pending=false; clearInterval(poll); clearInterval(timer);
- const msg=`Fiz a reserva pelo site.\nCódigo: ${j.id}\nEntrada: ${br(j.ci)}\nSaída: ${br(j.co)}\n${j.pagamento==="cartao"?"Pagamento no cartão aprovado.":j.restante>0?"Sinal pago no Pix.":"Pagamento total no Pix."}${j.cupom?`\nCupom: ${j.cupom}`:""}\nContrato assinado: ${j.contract_url}`;
- bk.innerHTML=`<div class="bk-box bk-done"><button class="bk-x" data-x aria-label="Fechar">×</button><div class="bk-check">✓</div><p class="bk-k">Reserva ${esc(j.id)} · pagamento recebido</p><h3>Reserva confirmada!</h3>
- <p class="bk-lead">${nice(j.ci)} a ${nice(j.co)} estão reservados para você. O contrato foi assinado eletronicamente; guarde a sua cópia.</p>
- <a class="btn bk-go" href="${esc(j.contract_url)}" target="_blank" rel="noopener"><span>Ver e baixar o contrato (PDF)</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
- <a class="btn-wa" href="${wa(msg)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Avisar no WhatsApp</a></div>`;
+ const msg=t("Fiz a reserva pelo site.\nCódigo: {id}\nEntrada: {a}\nSaída: {b}",{id:j.id,a:br(j.ci),b:br(j.co)})+"\n"+(j.pagamento==="cartao"?t("Pagamento no cartão aprovado."):j.restante>0?t("Sinal pago no Pix."):t("Pagamento total no Pix."))+(j.cupom?"\n"+t("Cupom: {c}",{c:j.cupom}):"")+"\n"+t("Contrato assinado: {u}",{u:j.contract_url});
+ bk.innerHTML=`<div class="bk-box bk-done"><button class="bk-x" data-x aria-label="${t("Fechar")}">×</button><div class="bk-check">✓</div><p class="bk-k">${t("Reserva {id} · pagamento recebido",{id:esc(j.id)})}</p><h3>${t("Reserva confirmada!")}</h3>
+ <p class="bk-lead">${t("{a} a {b} estão reservados para você. O contrato foi assinado eletronicamente; guarde a sua cópia.",{a:nice(j.ci),b:nice(j.co)})}</p>
+ <a class="btn bk-go" href="${esc(j.contract_url)}" target="_blank" rel="noopener"><span>${t("Ver e baixar o contrato (PDF)")}</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
+ <a class="btn-wa" href="${wa(msg)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>${t("Avisar no WhatsApp")}</a></div>`;
  try{ localStorage.removeItem("mm_cur"); }catch(x){} PAY={tipo:"pix",pix:"sinal",outro:"",card:"sinal"}; CUPOM=null; cin=cout=null; loadAvail(); }
 function expired(){ if(curB)curB.pending=false; clearInterval(poll); clearInterval(timer);
- bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="Fechar">×</button><h3>O prazo do Pix acabou</h3><p class="bk-lead">As datas foram liberadas. Se elas ainda estiverem livres, é só reservar de novo.</p><button class="btn bk-go" type="button" data-x><span>Escolher as datas de novo</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></button></div>`; loadAvail(); }
+ bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="${t("Fechar")}">×</button><h3>${t("O prazo do Pix acabou")}</h3><p class="bk-lead">${t("As datas foram liberadas. Se elas ainda estiverem livres, é só reservar de novo.")}</p><button class="btn bk-go" type="button" data-x><span>${t("Escolher as datas de novo")}</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></button></div>`; loadAvail(); }
 function late(j){ j.pending=false; clearInterval(poll); clearInterval(timer);
- bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="Fechar">×</button><h3>Pix recebido fora do prazo</h3><p class="bk-lead">Infelizmente essas datas já tinham sido reservadas. Vamos devolver o seu Pix. Fale com a gente:</p><a class="btn-wa" href="${wa(`Paguei o Pix da reserva ${j.id} (${br(j.ci)} a ${br(j.co)}) depois do prazo.`)}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Falar no WhatsApp</a></div>`; }
+ bk.innerHTML=`<div class="bk-box"><button class="bk-x" data-x aria-label="${t("Fechar")}">×</button><h3>${t("Pix recebido fora do prazo")}</h3><p class="bk-lead">${t("Infelizmente essas datas já tinham sido reservadas. Vamos devolver o seu Pix. Fale com a gente:")}</p><a class="btn-wa" href="${wa(t("Paguei o Pix da reserva {id} ({a} a {b}) depois do prazo.",{id:j.id,a:br(j.ci),b:br(j.co)}))}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>${t("Falar no WhatsApp")}</a></div>`; }
 
 $("#days").addEventListener("click",e=>{ const b=e.target.closest("button[data-d]"); if(!b||b.disabled) return; const s=b.dataset.d;
  if(cin&&!cout&&s>cin){ if(free(cin,s)) cout=s; else { cin=BUSY.has(s)?null:s; cout=null; } } else { if(BUSY.has(s)) return; cin=s; cout=null; } cal(); });
